@@ -42,6 +42,9 @@
   .lgo.lgt { border-radius:6px; width:auto; min-width:18px; padding:0 3px; font-size:9px; }
   #nm .lgo { width:22px; height:22px; font-size:12px; vertical-align:-5px; }
   .lgo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#fff; border-radius:50%; }
+  .lgo img[src*='financialmodelingprep'] { object-fit:contain; padding:2px; }
+  #detail > div:first-child .lgo { width:30px; height:30px; font-size:15px; vertical-align:-8px; margin-right:9px; }
+  #detail > div:first-child b { font-size:1.12em; }
   /* 捲軸：細、深色，跟介面一致 */
   * { scrollbar-width:thin; scrollbar-color:var(--ln) transparent; }
   ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-track { background:transparent; }
@@ -504,10 +507,10 @@ function lockUI() {
   panes().forEach(function (cx) { try { cx.chart.applyOptions({ layout: { panes: { enableResize: !lk } } }); } catch (e) {} });
 }
 setTimeout(function () { try { lockUI(); } catch (e) {} }, 800);
-var LOGOS = (function () { try { var o = JSON.parse(localStorage.getItem('iaLogos') || 'null'); return o && o.c ? o : { c: {}, tw: {}, us: {} }; } catch (e) { return { c: {}, tw: {}, us: {} }; } })();
+var LOGOS = (function () { try { var o = JSON.parse(localStorage.getItem('iaLogos2') || 'null'); return o && o.c ? o : { c: {}, tw: {}, us: {} }; } catch (e) { return { c: {}, tw: {}, us: {} }; } })();
 setTimeout(function () {   // 每 12 小時更新一次 LOGO 對照表
   if (LOGOS.at && Date.now() - LOGOS.at < 12 * 3600000) return;
-  run('webLogos', [], function (r) { if (!r || r.error || !r.c) return; r.at = Date.now(); LOGOS = r; try { localStorage.setItem('iaLogos', JSON.stringify(r)); } catch (e) {} try { if (MK[CAT]) renderList(MK[CAT]); renderDetail(); show && D && $('nm') && setNmLogo(); } catch (e) {} }, true);
+  run('webLogos', [], function (r) { if (!r || r.error || !r.c) return; r.at = Date.now(); LOGOS = r; try { localStorage.setItem('iaLogos2', JSON.stringify(r)); } catch (e) {} try { if (MK[CAT]) renderList(MK[CAT]); renderDetail(); show && D && $('nm') && setNmLogo(); } catch (e) {} }, true);
 }, 2500);
 var CMDLOGO = { 'GC=F': ['metal/gold', '🥇'], 'SI=F': ['metal/silver', '🥈'], 'PL=F': ['metal/platinum', '⚪'], 'PA=F': ['metal/palladium', '⚪'], 'HG=F': ['metal/copper', '🟠'], 'CL=F': ['crude-oil', '🛢️'], 'BZ=F': ['crude-oil', '🛢️'], 'NG=F': ['natural-gas', '🔥'], 'ZC=F': ['corn', '🌽'], 'ZW=F': ['wheat', '🌾'], 'ZS=F': ['soybean', '🫘'], 'KC=F': ['coffee', '☕'], 'SB=F': ['sugar', '🍬'], 'CT=F': ['cotton', '☁️'], 'CC=F': ['cocoa', '🍫'], 'HO=F': ['heating-oil', '🛢️'], 'RB=F': ['gasoline', '⛽'], 'LE=F': ['cattle', '🐄'] };
 var IDXTV = { 'DX-Y.NYB': 'indices/u-s-dollar-index', 'DXY': 'indices/u-s-dollar-index', '^GSPC': 'indices/s-and-p-500', 'ES=F': 'indices/s-and-p-500', '^DJI': 'indices/dow-30', 'YM=F': 'indices/dow-30', '^IXIC': 'indices/nasdaq-composite', '^NDX': 'indices/nasdaq-100', 'NQ=F': 'indices/nasdaq-100', '^RUT': 'indices/russell-2000', '^VIX': 'indices/volatility-s-and-p-500', '^N225': 'indices/nikkei-225', '^HSI': 'indices/hang-seng', '^GDAXI': 'indices/dax', '^FTSE': 'indices/uk-100', '^TNX': 'country/US', '^FVX': 'country/US', '^TYX': 'country/US', '^IRX': 'country/US' };
@@ -516,6 +519,8 @@ function lgoFb(img) {   // 這張圖抓不到 → 換下一個來源，全部失
   var alt = (img.getAttribute('data-alt') || '').split('|').filter(Boolean);
   if (alt.length) { img.setAttribute('data-alt', alt.slice(1).join('|')); img.src = alt[0]; } else img.remove();
 }
+var TWTV = { '2330': 'taiwan-semiconductor', '2317': 'hon-hai-precision-industry', '2454': 'mediatek', '2308': 'delta-electronics', '2382': 'quanta-computer', '2412': 'chunghwa-telecom', '2881': 'fubon-financial', '2882': 'cathay-financial', '2891': 'ctbc-financial', '2303': 'united-microelectronics', '3711': 'ase-technology', '2357': 'asustek-computer', '3008': 'largan-precision', '2002': 'china-steel', '1301': 'formosa-plastics', '2603': 'evergreen-marine', '6505': 'formosa-petrochemical', '3034': 'novatek-microelectronics', '2379': 'realtek-semiconductor', '3231': 'wistron', '2356': 'inventec', '6669': 'wiwynn', '2345': 'accton-technology', '2327': 'yageo', '0050': 'yuanta' };
+var USTV = { AAPL: 'apple', GOOG: 'alphabet', GOOGL: 'alphabet', NVDA: 'nvidia', MSFT: 'microsoft', AMZN: 'amazon', META: 'meta-platforms', TSLA: 'tesla', AVGO: 'broadcom', LLY: 'eli-lilly', 'BRK-B': 'berkshire-hathaway', 'BRK.B': 'berkshire-hathaway', WMT: 'walmart', JPM: 'jpmorgan-chase', V: 'visa', MA: 'mastercard', ORCL: 'oracle', NFLX: 'netflix', AMD: 'advanced-micro-devices', INTC: 'intel', XOM: 'exxon', COST: 'costco-wholesale', UNH: 'unitedhealth', JNJ: 'johnson-and-johnson', PG: 'procter-and-gamble', HD: 'home-depot', KO: 'coca-cola', PEP: 'pepsico', BAC: 'bank-of-america', CRM: 'salesforce', ADBE: 'adobe', QCOM: 'qualcomm', TXN: 'texas-instruments', MU: 'micron-technology', PLTR: 'palantir', COIN: 'coinbase', MSTR: 'microstrategy', SMCI: 'super-micro-computer', TSM: 'taiwan-semiconductor', ASML: 'asml', ARM: 'arm', UBER: 'uber', ABNB: 'airbnb', PYPL: 'paypal', SHOP: 'shopify', DIS: 'walt-disney', NKE: 'nike', SBUX: 'starbucks', MCD: 'mcdonalds', BA: 'boeing', IBM: 'international-bus-mach-corp', CSCO: 'cisco', GS: 'goldman-sachs', MS: 'morgan-stanley', CVX: 'chevron', ABBV: 'abbvie', MRK: 'merck', PFE: 'pfizer', NVO: 'novo-nordisk', BABA: 'alibaba', PDD: 'pdd', HOOD: 'robinhood', SNOW: 'snowflake', CRWD: 'crowdstrike', PANW: 'palo-alto-networks', NOW: 'servicenow', INTU: 'intuit', AMAT: 'applied-materials', LRCX: 'lam-research', KLAC: 'kla-tencor', MRVL: 'marvell-tech', DELL: 'dell', HPQ: 'hp', SONY: 'sony', T: 'at-and-t', VZ: 'verizon', TMUS: 't-mobile', SPY: 'spdr', QQQ: 'invesco', SPCX: 'spacex', ANT: 'anthropic' };
 function logoOf(key, name, sym, mkt, img0) {   // 商品 LOGO：加密貨幣用幣種圖示、股票用公司 LOGO（TradingView）、原物料用商品圖示
   key = String(key || ''); sym = String(sym || key); name = String(name || key);
   var crypto = mkt === 'CRYPTO' || /\.P$|-USD$|-PERP$/.test(key) || /-USD$|-PERP$/.test(sym), srcs = [], ch = '', bg = '';
@@ -529,8 +534,8 @@ function logoOf(key, name, sym, mkt, img0) {   // 商品 LOGO：加密貨幣用�
   else if (IDXTV[key] || IDXTV[sym]) { var it = IDXTV[key] || IDXTV[sym], ix2 = IDXLOGO[key] || IDXLOGO[sym] || ['▲', '#455a64']; srcs.push(tv(it)); ch = '<small style="font-size:' + (ix2[0].length > 2 ? 7 : 9) + 'px">' + ix2[0] + '</small>'; bg = ix2[1]; }
   else if (IDXLOGO[key] || IDXLOGO[sym]) { var ix = IDXLOGO[key] || IDXLOGO[sym]; return '<span class="lgo lgt" style="background:' + ix[1] + '">' + ix[0] + '</span>'; }
   else if (/^\^|=F$|=X$/.test(key) || /^\^|=F$|=X$/.test(sym)) ch = /=X$/.test(key) ? '$' : /=F$/.test(key) ? '◆' : '▲';
-  else if (/^\d{4,6}[A-Z]?$/.test(key) || /\.TWO?$/.test(sym)) { var code = key.replace(/\.TWO?$/, ''); if (LOGOS.tw[code]) srcs.push(tv(LOGOS.tw[code])); ch = name.replace(/^[\d\s]+/, '').charAt(0) || code.charAt(0); }
-  else { var u = key.toUpperCase(); if (LOGOS.us && LOGOS.us[u]) srcs.push(tv(LOGOS.us[u])); srcs.push('https://financialmodelingprep.com/image-stock/' + u + '.png'); ch = key.charAt(0); }
+  else if (/^\d{4,6}[A-Z]?$/.test(key) || /\.TWO?$/.test(sym)) { var code = key.replace(/\.TWO?$/, ''); if (LOGOS.tw[code]) srcs.push(tv(LOGOS.tw[code])); else if (TWTV[code]) srcs.push(tv(TWTV[code])); ch = name.replace(/^[\d\s]+/, '').charAt(0) || code.charAt(0); }
+  else { var u = key.toUpperCase(); if (LOGOS.us && LOGOS.us[u]) srcs.push(tv(LOGOS.us[u])); if (USTV[u] && (!LOGOS.us || LOGOS.us[u] !== USTV[u])) srcs.push(tv(USTV[u])); srcs.push('https://financialmodelingprep.com/image-stock/' + u + '.png'); ch = key.charAt(0); }
   var hue = 0; for (var i = 0; i < key.length; i++) hue = (hue * 31 + key.charCodeAt(i)) % 360;
   return '<span class="lgo" style="background:' + (bg || 'hsl(' + hue + ',45%,38%)') + '">' + ch + (srcs.length ? '<img loading="lazy" src="' + srcs[0] + '" data-alt="' + srcs.slice(1).join('|') + '" onerror="lgoFb(this)">' : '') + '</span>';
 }
@@ -2503,7 +2508,9 @@ function mcapMap() {   // 所有清單裡看過的市值（永續合約用對應
   var m = {}; Object.keys(MK).forEach(function (c) { ((MK[c] && MK[c].rows) || []).forEach(function (r) { if (r.mcap) { m[r.key] = r.mcap; if (c === 'crypto') m['C:' + String(r.sub || r.key).toUpperCase()] = r.mcap; } }); }); return m;
 }
 function mcOf(r, m) { if (r.mcap) return r.mcap; if (m[r.key]) return m[r.key]; var b = String(r.key || '').replace(/\.P$|-USD$/, '').toUpperCase().replace(/^1000+/, ''); return m['C:' + b] || 0; }
+var MCM = {};
 function renderList(m) {
+  try { MCM = mcapMap(); } catch (e) { MCM = {}; }
   var rows = (m.rows || []).slice(), so = SORT[CAT] || 'cap', head = '', isW = CAT === 'watch';
   if (isW) {
     head = W && W.login ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="flex:1">我的追蹤清單（與 LINE「我的自選」同步）</span><button class="ebtn' + (EDIT ? ' on' : '') + '" id="wEdit">' + (EDIT ? '✅ 完成' : '✏️ 編輯') + '</button></div>' +
@@ -2543,6 +2550,7 @@ function renderList(m) {
     }
     n++;
     var sym = CAT === 'crypto' || CAT === 'perp' || CAT === 'us' || (isW && /^(US|CRYPTO)$/.test(mk(r))), big1 = sym ? r.sub : r.name, small = sym ? r.name : r.sub;
+    var mcv = mcOf(r, MCM), tw0 = /\.TWO?$/.test(r.sym) || mk(r) === 'TW'; if (mcv > 0) small = (tw0 ? 'NT$' : '$') + big(mcv).replace(/\s/g, ''); else if (r.tv && CAT === 'perp') small = '額 $' + big(r.tv).replace(/\s/g, '');   // 名稱後面的灰字改成市值（完整名稱在滑鼠停留時顯示）
     var x = r.dom != null ? (r.mcap ? '$' + big(r.mcap) + '・' : '') + '市佔 ' + r.dom.toFixed(2) + '%' : r.mcap ? '市值 ' + (/\.TWO?$/.test(r.sym) ? big(r.mcap) : '$' + big(r.mcap)) : r.tv && CAT === 'perp' ? '成交額 $' + big(r.tv) : '';
     var chv = r.chg != null ? r.chg : (r.price != null && r.pct != null ? r.price - r.price / (1 + r.pct / 100) : null);
     return '<div class="mrow' + (canDrag ? ' w' : '') + '" data-k="' + r.key + '" data-s="' + r.sym + '" title="' + String(r.name || '').replace(/"/g, '') + (r.sub && r.sub !== r.name ? '（' + r.sub + '）' : '') + (x ? '・' + x : '') + '"' + (COL ? ' style="display:none"' : '') + '>' + (canDrag ? '<span class="dh" title="按住拖曳排序">⋮⋮</span>' : '<span class="rk">' + (r.rank && so === 'cap' ? r.rank : n) + '</span>') +
