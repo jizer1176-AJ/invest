@@ -52,22 +52,25 @@
   #dwBar { display:none; }
   @media (min-width:821px) {
     #left { position:relative; }
-    #dwBar { display:flex; flex-direction:column; align-items:center; gap:2px; position:absolute; left:0; top:0; bottom:0; width:44px; padding:6px 0; border-right:1px solid var(--ln); background:var(--bg); z-index:6; }
-    #chartWrap { margin-left:44px; }
-    #dwBar .db { position:relative; width:36px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:6px; color:var(--sb); font-size:16px; }
+    #dwBar { display:flex; flex-direction:column; align-items:center; gap:3px; position:absolute; left:0; top:0; bottom:0; width:52px; padding:6px 0; border-right:1px solid var(--ln); background:var(--bg); z-index:6; }
+    #chartWrap { margin-left:52px; }
+    #dwBar .db { position:relative; width:44px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:8px; color:var(--tx); font-size:21px; opacity:.88; }
+    #dwBar .db:hover { opacity:1; }
     #dwBar .db:hover { background:var(--hv); color:var(--tx); } #dwBar .db.on { background:var(--pn2); color:var(--tx); box-shadow:inset 0 0 0 1px var(--ac); }
     #dwBar .db .ar { position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:9px; color:var(--sb); padding:4px 1px; }
     #dwBar .sp { width:26px; height:1px; background:var(--ln); margin:4px 0; }
     #dwFly { position:fixed; z-index:60; background:var(--pn); border:1px solid var(--ln); border-radius:8px; padding:6px; box-shadow:0 8px 24px rgba(0,0,0,.45); min-width:180px; display:none; }
     #dwFly .h { color:var(--sb); font-size:.78em; padding:4px 8px; } #dwFly button { display:flex; width:100%; gap:10px; align-items:center; padding:7px 10px; border-radius:6px; text-align:left; } #dwFly button:hover { background:var(--hv); } #dwFly button.on { background:var(--pn2); } #dwFly b { width:18px; text-align:center; } #dwFly kbd { margin-left:auto; color:var(--sb); font-size:.8em; }
   }
+  .bsec + .bsec { margin-top:16px; padding-top:12px; border-top:1px solid var(--ln); } .bsech { margin:0 0 8px; }
   #liveDot { font-size:10px; margin-left:6px; color:var(--sb); cursor:help; }
   @media (min-width:821px) {
-    body #main { grid-template-columns:minmax(0,1fr) 360px 58px; }
+    body #main { grid-template-columns:minmax(0,1fr) 360px 70px; }
     #rail { display:flex; flex-direction:column; gap:2px; padding:6px 0; border-left:1px solid var(--ln); background:var(--bg); overflow-y:auto; scrollbar-width:none; }
     #rail::-webkit-scrollbar { display:none; }
-    #rail button { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 0 5px; margin:0 5px; border-radius:8px; color:var(--sb); font-size:10.5px; line-height:1.2; }
-    #rail button i { font-style:normal; font-size:17px; line-height:1.2; }
+    #rail button { display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 7px; margin:0 6px; border-radius:9px; color:var(--sb); font-size:12.5px; line-height:1.2; touch-action:none; }
+    #rail button i { font-style:normal; font-size:22px; line-height:1.15; }
+    #rail button.rdrag { opacity:.3; } .rghost { position:fixed; z-index:9999; pointer-events:none; background:var(--pn2); border:1px solid var(--ac); border-radius:9px; box-shadow:0 8px 24px rgba(0,0,0,.5); display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 7px; color:var(--tx); font-size:12.5px; } .rghost i { font-style:normal; font-size:22px; }
     #rail button:hover { background:var(--hv); color:var(--tx); }
     #rail button.on { background:var(--pn2); color:var(--tx); box-shadow:inset 2px 0 0 var(--ac); font-weight:700; }
     #rail .sep { height:1px; background:var(--ln); margin:6px 9px; flex:0 0 auto; }
@@ -85,7 +88,12 @@
   #chart { position:absolute; inset:0; }
   #lg, #lgB, #lgC, #lgD { position:absolute; left:10px; top:6px; right:80px; z-index:3; font-size:.85em; color:var(--sb); pointer-events:none; line-height:1.55; }
   #lg b, #lgB b, #lgC b, #lgD b { color:var(--tx); }
-  #spin { position:absolute; right:84px; top:8px; z-index:4; font-size:.85em; color:var(--sb); background:var(--pn); border:1px solid var(--ln); border-radius:12px; padding:2px 10px; display:none; }
+  #spin { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:9; font-size:1.05em; font-weight:600; color:var(--tx); background:color-mix(in srgb, var(--pn) 88%, transparent); border:1px solid var(--ln); border-radius:14px; padding:12px 20px 12px 16px; display:none; box-shadow:0 8px 28px rgba(0,0,0,.35); pointer-events:none; }
+  #spin[style*="block"] { display:flex !important; align-items:center; gap:10px; }
+  .spn { display:inline-block; width:18px; height:18px; border:2.5px solid color-mix(in srgb, var(--ac) 25%, transparent); border-top-color:var(--ac); border-radius:50%; animation:spn .75s linear infinite; vertical-align:-4px; margin-right:8px; flex:0 0 auto; }
+  #spin .spn { width:28px; height:28px; border-width:3.5px; margin:0; }
+  .spn.sm { width:13px; height:13px; border-width:2px; margin:0; vertical-align:-2px; }
+  @keyframes spn { to { transform:rotate(360deg); } }
   #bottom { height:230px; border-top:1px solid var(--ln); display:flex; flex-direction:column; }
   .tabs { display:flex; gap:2px; flex-wrap:nowrap; padding:4px 6px; border-bottom:1px solid var(--ln); overflow-x:auto; scrollbar-width:none; flex:0 0 auto; }
   .tabs::-webkit-scrollbar { display:none; }
@@ -184,9 +192,20 @@
   .gerow { display:flex; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid var(--ln); }
   .gtop, .gdh { cursor:pointer; color:var(--sb); padding:0 6px; font-size:1.15em; touch-action:none; }
   .gerow.drag { outline:1px dashed var(--ac); background:var(--pn2); opacity:.35; }
+  .mghost { position:fixed; z-index:9999; pointer-events:none; opacity:.93; background:var(--pn); border:1px solid var(--ac); border-radius:8px; box-shadow:0 10px 28px rgba(0,0,0,.5); overflow:hidden; }
+  .mghost .drag { opacity:1 !important; outline:0 !important; }
   .gghost { position:fixed; z-index:9999; pointer-events:none; opacity:.92; background:var(--pn); border:1px solid var(--ac); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.45); transform:scale(1.02); }
   .gerow .gx { color:var(--sb); padding:4px 6px; cursor:pointer; border-radius:6px; } .gerow .gx:hover { color:#ef5350; background:var(--pn2); }
   .gerow .gtop, .gerow .gdh { padding:4px 6px; cursor:pointer; border-radius:6px; } .gerow .gdh { cursor:grab; touch-action:none; }
+  .gedw { display:flex; flex-direction:column; height:100%; }
+  .gedh { display:flex; align-items:center; gap:8px; padding:12px 14px 6px; flex:0 0 auto; }
+  #gEdScroll { flex:1 1 auto; min-height:90px; overflow-y:auto; padding:0 14px 8px; }
+  .gedadd { flex:0 0 auto; border-top:1px solid var(--ln); padding:10px 14px 12px; background:var(--pn); box-shadow:0 -6px 14px rgba(0,0,0,.18); }
+  #gSrc { height:min(30vh,260px); overflow:auto; }
+  @media (max-width:820px) { .gwh { display:none; } }
+  .gshield { position:absolute; inset:0; z-index:3; cursor:pointer; display:flex; align-items:flex-end; justify-content:center; padding-bottom:30%; }
+  .gshield span { opacity:0; transition:opacity .2s; background:var(--pn); border:1px solid var(--ln); border-radius:14px; padding:4px 12px; font-size:.85em; color:var(--sb); }
+  .gshield:hover span { opacity:.95; }
   .gsug { position:absolute; top:100%; left:0; right:0; z-index:5; background:var(--pn); border:1px solid var(--ln); border-radius:8px; display:none; max-height:40vh; overflow:auto; }
   @media (max-width: 820px) {
     #gTabs { display:flex; }
@@ -341,7 +360,7 @@
 <div id="main">
   <div id="left">
     <div id="dwBar"></div>
-    <div id="chartWrap"><div id="paneA"><div id="lg"></div><div id="plgs"></div><div id="cdn"></div><div id="spin">⏳ 更新中</div><div id="chart"></div></div><div id="paneB" class="px"><div id="bBar" class="xbar"><span id="bName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="bStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="bTfs"></div><span id="bSpin" class="note" style="display:none">⏳</span></div><div id="chartB" class="xchart"><div id="lgB"></div><div id="plgsB"></div><div id="cdnB"></div><div id="chartB2" style="position:absolute;inset:0"></div></div></div><div id="paneC" class="px"><div id="cBar" class="xbar"><span id="cName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="cStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="cTfs"></div><span id="cSpin" class="note" style="display:none">⏳</span></div><div id="chartC" class="xchart"><div id="lgC"></div><div id="plgsC"></div><div id="cdnC"></div><div id="chartC2" style="position:absolute;inset:0"></div></div></div><div id="paneD" class="px"><div id="dBar" class="xbar"><span id="dName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="dStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="dTfs"></div><span id="dSpin" class="note" style="display:none">⏳</span></div><div id="chartD" class="xchart"><div id="lgD"></div><div id="plgsD"></div><div id="cdnD"></div><div id="chartD2" style="position:absolute;inset:0"></div></div></div></div>
+    <div id="chartWrap"><div id="paneA"><div id="lg"></div><div id="plgs"></div><div id="cdn"></div><div id="spin"><i class="spn"></i>更新中</div><div id="chart"></div></div><div id="paneB" class="px"><div id="bBar" class="xbar"><span id="bName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="bStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="bTfs"></div><span id="bSpin" class="note" style="display:none"><i class="spn sm"></i></span></div><div id="chartB" class="xchart"><div id="lgB"></div><div id="plgsB"></div><div id="cdnB"></div><div id="chartB2" style="position:absolute;inset:0"></div></div></div><div id="paneC" class="px"><div id="cBar" class="xbar"><span id="cName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="cStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="cTfs"></div><span id="cSpin" class="note" style="display:none"><i class="spn sm"></i></span></div><div id="chartC" class="xchart"><div id="lgC"></div><div id="plgsC"></div><div id="cdnC"></div><div id="chartC2" style="position:absolute;inset:0"></div></div></div><div id="paneD" class="px"><div id="dBar" class="xbar"><span id="dName" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span><button id="dStar" class="pstar" title="加入／移除自選">☆</button><div class="seg xtfs" id="dTfs"></div><span id="dSpin" class="note" style="display:none"><i class="spn sm"></i></span></div><div id="chartD" class="xchart"><div id="lgD"></div><div id="plgsD"></div><div id="cdnD"></div><div id="chartD2" style="position:absolute;inset:0"></div></div></div></div>
     <div id="bottom"><div class="tabs" id="btabs"></div><div id="bp"></div></div>
   </div>
   <aside id="side">
@@ -358,12 +377,12 @@
 <div id="grid" style="display:none">
   <div class="gbar"><button id="gBack" title="返回單一圖表">←</button><b style="font-size:1.1em">多張圖表</b>
     <select id="gTf"></select><button id="gIndBtn">📊 指標</button>
-    <span style="flex:1"></span><button id="gEditBtn" title="編輯清單">✎ 編輯</button></div>
+    <span style="flex:1"></span><span class="note gwh">滾輪捲動・Ctrl＋滾輪縮放</span><button id="gEditBtn" title="編輯清單">✎ 編輯</button></div>
   <div class="tabs" id="gTabs"></div>
   <div id="gBody"></div>
 </div>
 <div id="gIndPop" class="pop" style="width:260px"></div>
-<div id="gEditPop" class="pop" style="left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,94vw);max-height:86vh;overflow:auto"></div>
+<div id="gEditPop" class="pop" style="left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,94vw);height:86vh;overflow:hidden;padding:0"></div>
 <div id="mask"></div>
 <div id="indPop" class="pop"></div>
 <div id="setPop" class="pop"></div>
@@ -378,7 +397,8 @@ var TOKEN = tv('<?= token ?>', 't'), SYM = tv('<?= sym ?>', 's').replace(/^~/, '
 var GAS = !!(window.google && google.script && google.script.run), API = QS.api || '';
 var TFS = [['5m','5分'],['15m','15分'],['30m','30分'],['1h','1時'],['4h','4時'],['1d','日'],['1wk','週']];
 var CATS = [['watch','⭐ 自選'],['us','美股'],['tw','台股'],['crypto','加密貨幣'],['perp','永續合約'],['chain','⛓️ 鏈上數據'],['macro','🏛️ 美國總經'],['cmd','🛢️ 原物料'],['idx','重要指數'],['fx','法定貨幣']];
-var BT = [['sum','綜合判讀'],['mtf','多週期共振'],['macro','大趨勢'],['news','新聞'],['ai','AI 解讀'],['fut','台指期'],['vol','波動數據'],['plan','交易計畫'],['lv','支撐壓力'],['desc','指標介紹'],['evs','重要事件']];
+var BT = [['sum','綜合判讀'],['trade','交易參考'],['macro','大趨勢'],['news','新聞'],['ai','AI 解讀'],['fut','台指期'],['evs','重要事件']];
+var BTOLD = { mtf: 'sum', desc: 'sum', vol: 'trade', plan: 'trade', lv: 'trade' };   // 舊分頁名稱（LINE 卡片連結）對應到合併後的分頁
 var IND = [['ma5','MA5','#f7c948'],['ma20','MA20','#ff7043'],['ma60','MA60','#ab47bc'],['ma120','MA120','#26c6da'],['ma240','MA240','#4db6ac'],['bb','布林通道','#5b8def'],['bmsb','牛市支撐帶','#ff9800'],['d200','200 日均線','#e91e63'],['vegas','維加斯通道','#00bcd4'],
   ['vol','成交量'],['macd','MACD'],['rsi','RSI'],['kd','KD'],['lv','支撐壓力線'],['plan','停損線'],['mk','金叉／死叉標記']];
 var THEMES = [['tv','經典深色','#131722'],['navy','深海藍','#0b1220'],['black','純黑','#000000'],['light','明亮','#ffffff'],['paper','護眼米色','#f6f1e7']];
@@ -446,6 +466,7 @@ setTimeout(function () {   // 每 12 小時更新一次 LOGO 對照表
   run('webLogos', [], function (r) { if (!r || r.error || !r.c) return; r.at = Date.now(); LOGOS = r; try { localStorage.setItem('iaLogos', JSON.stringify(r)); } catch (e) {} try { if (MK[CAT]) renderList(MK[CAT]); renderDetail(); show && D && $('nm') && setNmLogo(); } catch (e) {} }, true);
 }, 2500);
 var CMDLOGO = { 'GC=F': ['metal/gold', '🥇'], 'SI=F': ['metal/silver', '🥈'], 'PL=F': ['metal/platinum', '⚪'], 'PA=F': ['metal/palladium', '⚪'], 'HG=F': ['metal/copper', '🟠'], 'CL=F': ['crude-oil', '🛢️'], 'BZ=F': ['crude-oil', '🛢️'], 'NG=F': ['natural-gas', '🔥'], 'ZC=F': ['corn', '🌽'], 'ZW=F': ['wheat', '🌾'], 'ZS=F': ['soybean', '🫘'], 'KC=F': ['coffee', '☕'], 'SB=F': ['sugar', '🍬'], 'CT=F': ['cotton', '☁️'], 'CC=F': ['cocoa', '🍫'], 'HO=F': ['heating-oil', '🛢️'], 'RB=F': ['gasoline', '⛽'], 'LE=F': ['cattle', '🐄'] };
+var IDXTV = { 'DX-Y.NYB': 'indices/u-s-dollar-index', 'DXY': 'indices/u-s-dollar-index', '^GSPC': 'indices/s-and-p-500', 'ES=F': 'indices/s-and-p-500', '^DJI': 'indices/dow-30', 'YM=F': 'indices/dow-30', '^IXIC': 'indices/nasdaq-composite', '^NDX': 'indices/nasdaq-100', 'NQ=F': 'indices/nasdaq-100', '^RUT': 'indices/russell-2000', '^VIX': 'indices/volatility-s-and-p-500', '^N225': 'indices/nikkei-225', '^HSI': 'indices/hang-seng', '^GDAXI': 'indices/dax', '^FTSE': 'indices/uk-100', '^TNX': 'country/US', '^FVX': 'country/US', '^TYX': 'country/US', '^IRX': 'country/US' };
 var IDXLOGO = { '^GSPC': ['500', '#c62828'], '^DJI': ['30', '#1565c0'], '^IXIC': ['100', '#1565c0'], '^NDX': ['100', '#1565c0'], 'NQ=F': ['100', '#1565c0'], 'ES=F': ['500', '#c62828'], 'YM=F': ['30', '#1565c0'], '^SOX': ['SOX', '#6a1b9a'], '^RUT': ['2K', '#2e7d32'], '^VIX': ['VIX', '#2e7d32'], '^TWII': ['TW', '#c62828'], '^TWOII': ['OTC', '#ad1457'], 'DX-Y.NYB': ['$', '#2e7d32'], '^TNX': ['10Y', '#455a64'], '^N225': ['JP', '#c62828'], '^HSI': ['HK', '#c62828'] };
 function lgoFb(img) {   // 這張圖抓不到 → 換下一個來源，全部失敗就顯示字母
   var alt = (img.getAttribute('data-alt') || '').split('|').filter(Boolean);
@@ -461,6 +482,7 @@ function logoOf(key, name, sym, mkt, img0) {   // 商品 LOGO：加密貨幣用�
     if (img0) srcs.push(img0); if (LOGOS.c[b]) srcs.push(LOGOS.c[b]); srcs.push(tv('crypto/XTVC' + b), 'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/' + b.toLowerCase() + '.svg'); ch = b.charAt(0);
   }
   else if (CMDLOGO[key] || CMDLOGO[sym]) { var cm = CMDLOGO[key] || CMDLOGO[sym]; srcs.push(tv(cm[0])); ch = cm[1]; bg = '#37474f'; }
+  else if (IDXTV[key] || IDXTV[sym]) { var it = IDXTV[key] || IDXTV[sym], ix2 = IDXLOGO[key] || IDXLOGO[sym] || ['▲', '#455a64']; srcs.push(tv(it)); ch = '<small style="font-size:' + (ix2[0].length > 2 ? 7 : 9) + 'px">' + ix2[0] + '</small>'; bg = ix2[1]; }
   else if (IDXLOGO[key] || IDXLOGO[sym]) { var ix = IDXLOGO[key] || IDXLOGO[sym]; return '<span class="lgo lgt" style="background:' + ix[1] + '">' + ix[0] + '</span>'; }
   else if (/^\^|=F$|=X$/.test(key) || /^\^|=F$|=X$/.test(sym)) ch = /=X$/.test(key) ? '$' : /=F$/.test(key) ? '◆' : '▲';
   else if (/^\d{4,6}[A-Z]?$/.test(key) || /\.TWO?$/.test(sym)) { var code = key.replace(/\.TWO?$/, ''); if (LOGOS.tw[code]) srcs.push(tv(LOGOS.tw[code])); ch = name.replace(/^[\d\s]+/, '').charAt(0) || code.charAt(0); }
@@ -509,9 +531,9 @@ function show(d) {
   render(newSym); setTitle();
   if (VIEW0 && !isDesk() && !show.scrolled) { show.scrolled = 1; setTimeout(function () { mvSet('ana'); }, 400); }
   if (MTFKEY !== d.info.sym) {
-    MTFKEY = d.info.sym; MTF = null; if (BTAB === 'mtf') renderTab();
+    MTFKEY = d.info.sym; MTF = null; if (BTAB === 'sum') renderTab();
     var k = d.info.sym;
-    run('webMtf', [d.info.key], function (m) { MTFC[k] = m; if (MTFKEY !== k) return; MTF = m; if (BTAB === 'mtf') renderTab(); prefetch(k, d.info.key); }, true);
+    run('webMtf', [d.info.key], function (m) { MTFC[k] = m; if (MTFKEY !== k) return; MTF = m; if (BTAB === 'sum') renderTab(); prefetch(k, d.info.key); }, true);
   }
 }
 function catOf(i) {
@@ -760,7 +782,7 @@ function countdown(cx) {
 }
 /* 加密貨幣：Binance 即時串流（現貨或 U 本位永續），每筆成交都更新；沒有資料時改成每 5 秒更新 */
 var BNIV = { '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1d': '1d', '1wk': '1w' };
-function wsStop(o) { if (o.ws) { try { o.ws.onclose = null; o.ws.close(); } catch (e) {} o.ws = null; } o.live = false; }
+function wsStop(o) { clearTimeout(o.trRaf); o.trRaf = 0; o.trP = null; if (o.ws) { try { o.ws.onclose = null; o.ws.close(); } catch (e) {} o.ws = null; } o.live = false; }
 function wsStart(o) {
   wsStop(o);
   var d = o.d; if (!d || d.info.market !== 'CRYPTO' || !window.WebSocket) return;
@@ -777,7 +799,7 @@ function wsStart(o) {
       if (x.e === '24hrTicker') { if (+x.o) { dd.q.prev = +x.o; dd.q.high = +x.h; dd.q.low = +x.l; dd.q.h24 = true; } return; }   // 24 小時漲跌用 Binance 自己的基準，和 App 一致
       if (x.e === 'aggTrade') { o.tc = (o.tc || 0) + 1;   // 逐筆成交：1 秒內更新好幾次，用畫面更新頻率合併
         var s0 = dd.ser, L0 = s0.t.length - 1, tt = x.T / 1000 + 8 * 3600, p = +x.p; if (!o.live || !(p > 0) || tt >= s0.t[L0] + TFSEC[tf] || tt < s0.t[L0]) return;
-        o.trP = p; if (!o.trRaf) o.trRaf = setTimeout(function () { o.trRaf = 0; var s1 = o.d.ser, L1 = s1.t.length - 1, q = o.trP; if (q == null) return; applyBar(o, { t: s1.t[L1], o: s1.o[L1], h: Math.max(s1.h[L1], q), l: Math.min(s1.l[L1], q), c: q }); }, 80);
+        o.trP = p; if (!o.trRaf) o.trRaf = setTimeout(function () { o.trRaf = 0; if (!o.ws || o.d !== dd) return; var s1 = o.d.ser, L1 = s1.t.length - 1, q = o.trP; if (q == null) return; applyBar(o, { t: s1.t[L1], o: s1.o[L1], h: Math.max(s1.h[L1], q), l: Math.min(s1.l[L1], q), c: q }); }, 80);
         return;
       }
       var k = x.k; if (!k) return; o.live = true; clearTimeout(t0);
@@ -788,6 +810,7 @@ function wsStart(o) {
 }
 function applyBar(o, k) {
   var d = o.d, ms = o.ms; if (!d || !ms) return;
+  var cL = d.ser.c[d.ser.c.length - 1]; if (cL > 0 && (k.c > cL * 4 || k.c < cL / 4)) return;   // 價格跳超過 4 倍 → 一定是別的商品的資料，不套用
   var s = d.ser, L = s.t.length - 1;
   if (k.t > s.t[L]) {
     if (k.t - s.t[L] > TFSEC[d.tf] * 3) { var nw = Date.now(); if (nw - (o.gapAt || 0) > 30000) { o.gapAt = nw; if (o === CA) load(null, null, { silent: true, force: true }); else if (o.d) loadX(o, o.d.info.key, o.d.tf); } return; }   // 資料太舊接不上 → 重新抓
@@ -841,7 +864,7 @@ function mvSet(v) {
 function renderMnav() {
   var nv = $('mnav'); if (!nv) return;
   nv.innerHTML = '<button data-v="chart" class="' + (MV === 'chart' ? 'on' : '') + '"><i>📈</i>圖表</button><button data-v="ana" class="' + (MV === 'ana' ? 'on' : '') + '"><i>🧭</i>分析</button><span class="sep"></span>' +
-    CATS.map(function (c) { var ic = CATI[c[0]] || ['•', c[1]]; return '<button data-c="' + c[0] + '" class="' + (MV === 'list' && CAT === c[0] ? 'on' : '') + '"><i>' + ic[0] + '</i>' + ic[1] + '</button>'; }).join('');
+    railOrd(CATS, P.railC, 0).map(function (c) { var ic = CATI[c[0]] || ['•', c[1]]; return '<button data-c="' + c[0] + '" class="' + (MV === 'list' && CAT === c[0] ? 'on' : '') + '"><i>' + ic[0] + '</i>' + ic[1] + '</button>'; }).join('');
   each('#mnav button[data-v]', function (b) { b.onclick = function () { mvSet(b.getAttribute('data-v')); }; });
   each('#mnav button[data-c]', function (b) { b.onclick = function () { var c = b.getAttribute('data-c'); MV = 'list'; if (CAT !== c) setCat(c); mvSet('list'); }; });
 }
@@ -909,7 +932,7 @@ function hideTip() { $('tip').style.display = 'none'; TIPK = ''; clearTimeout(TI
 document.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('.ik') : null; if (t) { e.stopPropagation(); e.preventDefault(); showTip(t.getAttribute('data-k'), t); } }, true);
 
 /* ---------- 下方分頁 ---------- */
-var RAILG = [['ga', '🧭', '分析', ['sum', 'mtf', 'macro']], ['gt', '📐', '交易', ['plan', 'lv', 'vol']], ['gn', '📰', '新聞', ['news', 'ai']], ['ge', '📅', '事件', ['evs', 'fut']], ['gd', '📘', '指標', ['desc']]];
+var RAILG = [['ga', '🧭', '分析', ['sum', 'trade', 'macro']], ['gn', '📰', '新聞', ['news', 'ai']], ['ge', '📅', '事件', ['evs', 'fut']]];
 var CATI = { watch: ['⭐', '自選'], us: ['🇺🇸', '美股'], tw: ['🇹🇼', '台股'], crypto: ['₿', '加密'], perp: ['♾️', '永續'], chain: ['⛓️', '鏈上'], macro: ['🏛️', '總經'], cmd: ['🛢️', '原物料'], idx: ['📊', '指數'], fx: ['💱', '外匯'] };
 var RP = 'list';
 function isDesk() { return innerWidth >= 821; }
@@ -917,10 +940,29 @@ function railGroup() { return isDesk() ? RAILG.filter(function (g) { return g[0]
 function renderRail() {   // 電腦版右側直列：上面是商品分類，下面是分析頁（取代原本下方的分頁）
   try { renderMnav(); } catch (e) {}
   if (!$('rail')) return;
+  var CATS = railOrd(window.CATS, P.railC, 0), RAILG = railOrd(window.RAILG, P.railG, 0);
   $('rail').innerHTML = CATS.map(function (c) { var ic = CATI[c[0]] || ['•', c[1]]; return '<button data-c="' + c[0] + '" title="' + c[1].replace(/^\S+\s/, '') + '" class="' + (RP === 'list' && CAT === c[0] ? 'on' : '') + '"><i>' + ic[0] + '</i>' + ic[1] + '</button>'; }).join('') +
     '<div class="sep"></div>' + RAILG.map(function (g) { return '<button data-g="' + g[0] + '" title="' + g[3].map(function (k) { return (BT.filter(function (b) { return b[0] === k; })[0] || [0, k])[1]; }).join('・') + '" class="' + (RP === g[0] ? 'on' : '') + '"><i>' + g[1] + '</i>' + g[2] + '</button>'; }).join('');
-  each('#rail button[data-c]', function (b) { b.onclick = function () { RP = 'list'; P.rp = 'list'; document.body.classList.remove('rpA'); setCat(b.getAttribute('data-c')); renderRail(); }; });
-  each('#rail button[data-g]', function (b) { b.onclick = function () { railOpen(b.getAttribute('data-g')); }; });
+  each('#rail button[data-c]', function (b) { b.onclick = function () { if (Date.now() - (railDrag.t || 0) < 400) return; RP = 'list'; P.rp = 'list'; document.body.classList.remove('rpA'); setCat(b.getAttribute('data-c')); renderRail(); }; });
+  each('#rail button[data-g]', function (b) { b.onclick = function () { if (Date.now() - (railDrag.t || 0) < 400) return; railOpen(b.getAttribute('data-g')); }; });
+  each('#rail button', function (b) { b.onpointerdown = function (e) { if (e.button) return; e.preventDefault(); railDrag(b, e); }; });
+}
+function railOrd(arr, ord, i) { if (!ord || !ord.length) return arr; return arr.slice().sort(function (a, b) { var x = ord.indexOf(a[i]), y = ord.indexOf(b[i]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); }
+function railDrag(b, e) {   // 右側直列：按住上下拖曳可以調整順序（分類、分析頁各自排序）
+  var y0 = e.clientY, on = false, gh = null, typ = b.hasAttribute('data-c') ? 'data-c' : 'data-g', rail = $('rail'), rc = b.getBoundingClientRect(), dy = y0 - rc.top;
+  var mv = function (ev) {
+    if (!on) { if (Math.abs(ev.clientY - y0) < 6) return; on = true; gh = document.createElement('div'); gh.className = 'rghost'; gh.innerHTML = b.innerHTML; gh.style.width = rc.width + 'px'; gh.style.left = rc.left + 'px'; document.body.appendChild(gh); b.classList.add('rdrag'); }
+    gh.style.top = (ev.clientY - dy) + 'px';
+    var sib = Array.prototype.filter.call(rail.querySelectorAll('button[' + typ + ']'), function (x) { return x !== b; });
+    for (var i = 0; i < sib.length; i++) { var r = sib[i].getBoundingClientRect(); if (ev.clientY > r.top && ev.clientY < r.bottom) { rail.insertBefore(b, ev.clientY < r.top + r.height / 2 ? sib[i] : sib[i].nextSibling); break; } }
+  };
+  var up = function () {
+    document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+    if (!on) return; railDrag.t = Date.now(); gh.remove(); b.classList.remove('rdrag');
+    var ord = Array.prototype.map.call(rail.querySelectorAll('button[' + typ + ']'), function (x) { return x.getAttribute(typ); });
+    if (typ === 'data-c') P.railC = ord; else P.railG = ord; save_(true); renderRail();
+  };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 }
 function railOpen(gid) {
   var g = RAILG.filter(function (x) { return x[0] === gid; })[0]; if (!g) return;
@@ -944,7 +986,17 @@ function renderTabs() {
 var DF = null, MTFC = {};
 function focusD() { var cx = ACT === 'A' ? CA : EX[ACT]; return (cx && cx.d) || D; }   // 下方資訊跟著目前選定（藍框）的圖表
 function setTfF(tf) { if (DF === D || ACT === 'A') load(null, tf); else loadX(EX[ACT], null, tf); }
-function renderTab() { DF = focusD(); if (!DF) return; if (MCH && BTAB !== 'macro') { try { MCH.remove(); } catch (e) {} MCH = null; } ({ sum: tSum, mtf: tMtf, macro: tMacro, news: tNews, ai: tAi, fut: tFut, vol: tVol, plan: tPlan, lv: tLv, desc: tDesc, evs: tEvs })[BTAB](); }
+function renderTab() { DF = focusD(); if (!DF) return; if (MCH && BTAB !== 'macro') { try { MCH.remove(); } catch (e) {} MCH = null; } if (BTOLD[BTAB]) BTAB = BTOLD[BTAB];
+  ({ sum: function () { tCombo([[tSum], [tMtf, '🔀 多週期共振']]); }, trade: function () { tCombo([[tPlan, '🎯 交易計畫'], [tLv, '📏 支撐壓力'], [tVol, '📊 波動數據']]); }, macro: tMacro, news: tNews, ai: tAi, fut: tFut, evs: tEvs })[BTAB](); }
+function tCombo(list) {   // 把幾個分頁的內容接在同一頁
+  var bp = $('bp'); bp.id = 'bpX'; bp.innerHTML = '';
+  list.forEach(function (x) {
+    var sec = document.createElement('div'); sec.className = 'bsec'; if (x[1]) sec.innerHTML = '<h4 class="bsech">' + x[1] + '</h4>';
+    var inner = document.createElement('div'); inner.id = 'bp'; sec.appendChild(inner); bp.appendChild(sec);
+    try { x[0](); } catch (e) {} inner.id = '';
+  });
+  bp.id = 'bp';
+}
 function tSum() {
   var a = DF.a, ov = DF.ov;
   $('bp').innerHTML = '<div class="big" style="color:' + oc(ov.color) + '">' + ov.label + '</div><div style="margin:6px 0 10px">' + a.summary + '</div>' +
@@ -955,7 +1007,7 @@ function tSum() {
 }
 function tMtf() {
   var m = MTFC[DF.info.sym];
-  if (!m && !MTFC['_' + DF.info.sym]) { MTFC['_' + DF.info.sym] = 1; var mk0 = DF.info.sym; run('webMtf', [DF.info.key], function (r) { MTFC[mk0] = r; if (BTAB === 'mtf') renderTab(); }, true); }
+  if (!m && !MTFC['_' + DF.info.sym]) { MTFC['_' + DF.info.sym] = 1; var mk0 = DF.info.sym; run('webMtf', [DF.info.key], function (r) { MTFC[mk0] = r; if (BTAB === 'sum') renderTab(); }, true); }
   if (!m) { $('bp').innerHTML = '<div class="note">⏳ 正在計算 15 分～週線的多週期共振…</div>'; return; }
   var ok = m.filter(function (x) { return !x.na; }), bull = ok.filter(function (x) { return /多/.test(x.ov); }).length, bear = ok.filter(function (x) { return /空/.test(x.ov); }).length;
   var c = bull >= 4 ? ['多週期共振偏多', 'var(--upc)'] : bear >= 4 ? ['多週期共振偏空', 'var(--dnc)'] : bull > bear ? ['偏多，但未全面共振', 'var(--upc)'] : bear > bull ? ['偏空，但未全面共振', 'var(--dnc)'] : ['方向分歧，以區間看待', 'var(--sb)'];
@@ -999,7 +1051,7 @@ function tLv() {
     '<div class="note" style="margin-top:8px">均線數字紅色＝現價在均線之上，綠色＝在均線之下（依你的漲跌顏色設定）。</div>';
 }
 function tEvs() {
-  if (!EVS) { $('bp').innerHTML = '<div class="note">⏳ 載入中…</div>'; run('webEvents', [], function (l) { EVS = l; if (BTAB === 'evs') tEvs(); }, true); return; }
+  if (!EVS) { $('bp').innerHTML = '<div class="note"><i class="spn"></i>載入中…</div>'; run('webEvents', [], function (l) { EVS = l; if (BTAB === 'evs') tEvs(); }, true); return; }
   var C = { '央行': '#ab47bc', '總經': '#42a5f5', '財報': '#66bb6a', '台股': '#ef5350', '美股': '#5c6bc0', '加密': '#ffa726', '政治': '#90a4ae', '結算': '#7e57c2' };
   $('bp').innerHTML = EVS.slice(0, 20).map(function (e) {
     var c = C[e.cat] || '#90a4ae';
@@ -1151,7 +1203,7 @@ function toggleWatch(d, done) {   // 按了立刻變星號，背景再存到伺�
   toast(on ? '已從自選移除' : '⭐ 已加入自選');
   run('webWatchSet', [TOKEN, d.info.key, !on, true], function (r) {
     if (r && r.error) { toast('⚠️ ' + r.error); }
-    run('webWatch', [TOKEN], function (w) { setW(w); }, true);   // 再抓一次完整清單（含分類位置）
+    var tw1 = Date.now(); run('webWatch', [TOKEN], function (w) { if (tw1 < WEDIT || DRAG) return; setW(w); }, true);   // 再抓一次完整清單（含分類位置）
     if (done) done();
   }, true);
 }
@@ -1600,7 +1652,7 @@ function spList(c) {
     $('mlist').innerHTML = fed + (m ? '<div class="sec">📊 經濟數據' + (m.target ? '・目前利率 ' + m.target[0].toFixed(2) + '–' + m.target[1].toFixed(2) + '%' : '') + '</div>' + m.rows.map(function (r) {
       var d = r.v != null && r.prev != null ? r.v - r.prev : null, vv = r.v == null ? '—' : spNum(r.v, r);
       return '<div class="cxrow sprow" data-t="fred" data-k="' + r.id + '" data-n="' + r.name + '"><span class="rk">◆</span><div style="min-width:0"><div class="n" style="font-weight:700">' + r.name + '</div><div class="s">' + (r.date || '') + (r.mode === 'yoy' && r.lvl != null && /十億|百萬/.test(r.lvlUnit) ? '・' + spMoney(r.lvl * (/十億/.test(r.lvlUnit) ? 1e9 : 1e6)) : '') + '</div></div><div class="p">' + vv + '</div><div class="c ' + (d == null ? '' : cls(d)) + '">' + (d == null ? '' : (d > 0 ? '▲' : d < 0 ? '▼' : '') + spNum(Math.abs(d), r, true)) + '</div></div>';
-    }).join('') : '<div class="note" style="padding:12px">⏳ 載入中…</div>');
+    }).join('') : '<div class="note" style="padding:12px"><i class="spn"></i>載入中…</div>');
     if (!m || Date.now() - SPD.macroAt > 600000) run('webUsMacro', [], function (r) { if (!r || r.error) return; SPD.macro = r; SPD.macroAt = Date.now(); if (CAT === 'macro') spList('macro'); }, true);
     if (!SPD.fed) run('webFedWatch', [], function (r) { SPD.fed = r; if (CAT === 'macro') spList('macro'); }, true);
   }
@@ -1623,7 +1675,7 @@ function spOpen(id, title) {
   var cx = actCx(), host = $(cx.wrap), bid = 'tvw' + cx.id, box = $(bid); spClear();
   if (!box) { box = document.createElement('div'); box.id = bid; box.className = 'tvw'; host.appendChild(box); }
   box.style.display = 'block';
-  box.innerHTML = '<div class="tvbar"><b>' + title + '</b><span class="note" id="spSrc"></span><button onclick="spClear();tvHide(\'' + cx.id + '\')">✕ 回到 K 線</button></div><div id="spBody" class="spbody"><div class="note" style="padding:20px">⏳ 載入中…</div></div>';
+  box.innerHTML = '<div class="tvbar"><b>' + title + '</b><span class="note" id="spSrc"></span><button onclick="spClear();tvHide(\'' + cx.id + '\')">✕ 回到 K 線</button></div><div id="spBody" class="spbody"><div class="note" style="padding:20px"><i class="spn"></i>載入中…</div></div>';
   var body = $('spBody'), src = function (t) { $('spSrc').textContent = t; };
   var V = {
     halving: spHalving, monthly: spMonthly, rainbow: spRainbow, etf: spEtf, mvrv: spMvrv, rhodl: spRhodl, liq: function (b, s) { spCg(b, s, 'all'); }, cgheat: function (b, s) { spCg(b, s, 'heat'); }, cgmap: function (b, s) { spCg(b, s, 'map'); }, fng: spFng, fed: spFed
@@ -1742,7 +1794,7 @@ function spFng(body, src) {
 function spLiq(body, src) {
   src('即時：Binance 永續合約強平・每日：bitcoin-data.com');
   body.innerHTML = '<div class="spcard"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>⚡ 即時爆倉（Binance U 本位永續）</b><span class="note" id="lqSum"></span></div><div id="lqList" class="lqlist"><div class="note" style="padding:10px">⏳ 等待爆倉資料…（行情平靜時可能要等一下）</div></div>' +
-    '<div style="margin-top:14px"><b>📊 比特幣每日爆倉</b></div><div id="lqDay" style="height:min(40vh,360px);position:relative;margin-top:6px"><div class="note" style="padding:10px">⏳ 載入中…</div></div></div>';
+    '<div style="margin-top:14px"><b>📊 比特幣每日爆倉</b></div><div id="lqDay" style="height:min(40vh,360px);position:relative;margin-top:6px"><div class="note" style="padding:10px"><i class="spn"></i>載入中…</div></div></div>';
   var draw = function () {
     var el = $('lqList'); if (!el) return;
     var s = LIQ.sum, mins = Math.max(1, Math.round((Date.now() - s.since) / 60000));
@@ -1880,7 +1932,7 @@ function spCg(body, src, tab0) {
     P.cgTab = st.tab; P.cgCoin = st.coin; P.cgRng = st.rng; save_(true); LQC.on = null;
     body.innerHTML = '<div class="spcard"><div class="tabs cgtabs" style="border:0;padding:0 0 6px">' + [['heat', '清算熱力圖'], ['map', '清算地圖'], ['all', '全網爆倉']].map(function (x) { return '<button data-t="' + x[0] + '" class="' + (st.tab === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       (st.tab !== 'all' ? '<div class="opts" style="margin-bottom:8px">' + coins.map(function (c) { return '<button class="ebtn' + (st.coin === c ? ' on' : '') + '" data-c="' + c + '">' + logoOf(c + '.P', c, c + '-PERP', 'CRYPTO') + c + '</button>'; }).join('') + '<select id="cgRng" style="margin-left:auto">' + [['12', '12 小時'], ['24', '24 小時'], ['72', '3 天'], ['168', '7 天']].map(function (r) { return '<option value="' + r[0] + '"' + (st.rng === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></div>' : '') +
-      '<div id="cgBody"><div class="note" style="padding:20px">⏳ 載入中…</div></div></div>';
+      '<div id="cgBody"><div class="note" style="padding:20px"><i class="spn"></i>載入中…</div></div></div>';
     each('#spBody .cgtabs button', function (b) { b.onclick = function () { st.tab = b.getAttribute('data-t'); render(); }; });
     each('#spBody .opts button[data-c]', function (b) { b.onclick = function () { st.coin = b.getAttribute('data-c'); render(); }; });
     if ($('cgRng')) $('cgRng').onchange = function () { st.rng = this.value; render(); };
@@ -2065,7 +2117,7 @@ function gLoad() {
   var COLS = gColsOn(by); $('gBody').style.gridTemplateColumns = innerWidth < 820 ? '' : 'repeat(' + COLS.length + ', minmax(' + (COLS.length > 3 ? 320 : 0) + 'px, 1fr))';
   $('gBody').innerHTML = COLS.map(function (c) {
     return '<div class="gcol" id="gcol_' + c[0] + '"><div class="gch">' + c[1] + ' <span class="note">(' + by[c[0]].length + ')</span></div>' + (by[c[0]].length ? by[c[0]].map(function (k) {
-      var i = idx++; return '<div class="gcard" id="gc' + i + '" data-k="' + k + '"><div class="ghead"><span class="gname" data-k="' + k + '">' + k + '</span><span class="gtag"></span><b class="gpx"></b><span class="gpc"></span><span class="gcd note" style="margin-left:auto"></span></div><div class="glg note"></div><div class="gchart"><div class="note" style="padding:20px">⏳ 載入中…</div></div></div>';
+      var i = idx++; return '<div class="gcard" id="gc' + i + '" data-k="' + k + '"><div class="ghead"><span class="gname" data-k="' + k + '">' + k + '</span><span class="gtag"></span><b class="gpx"></b><span class="gpc"></span><span class="gcd note" style="margin-left:auto"></span></div><div class="glg note"></div><div class="gchart"><div class="note" style="padding:20px"><i class="spn"></i>載入中…</div></div></div>';
     }).join('') : '<div class="note" style="padding:20px">這一欄還沒有商品，按 ✎ 編輯加入</div>') + '</div>';
   }).join('');
   $('gTabs').innerHTML = COLS.map(function (c, i) { return '<button data-i="' + i + '"' + (i === 1 ? ' class="on"' : '') + '>' + c[1] + '</button>'; }).join('');
@@ -2075,24 +2127,56 @@ function gLoad() {
   var fresh = function (k) { var d = GR.data[k]; return d && d.tf === tf && Date.now() - (d.at || 0) < 180000; };
   list.filter(gIsTv).forEach(gTv);   // BTC.D、TOTAL2 這類用 TradingView 圖表
   var bars = list.filter(function (k) { return !gIsTv(k); });
+  gCacheLoad();
   var cached = bars.filter(fresh), need = bars.filter(function (k) { return !fresh(k); });
-  cached.forEach(function (k) { gDraw(k, GR.data[k]); });   // 已經有的先畫，關掉編輯後幾乎立刻出現
-  var done = function () { gLive(bars.map(function (k) { return GR.data[k]; }).filter(Boolean)); };
-  if (!need.length) { done(); return; }
-  for (var i = 0, n = 0; i < need.length; i += 8, n++) (function (part, last) {   // 每 8 個一批，先到先畫
-    run('webBars', [part, tf], function (r) {
-      if (!GR.on) return; var meta = P.gmeta || {}, moved = false;
-      (r || []).forEach(function (d) { d.at = Date.now(); GR.data[d.key] = d; if (!d.error) { var col = gIsCmd(d.key) ? 'm' : d.market === 'CRYPTO' ? 'c' : d.market === 'TW' ? 't' : 'u'; if (meta[d.key] !== col) { meta[d.key] = col; moved = true; } } gDraw(d.key, d); });
-      if (moved) { P.gmeta = meta; save_(true); }
-      if (last) done();
-    });
-  })(need.slice(i, i + 8), i + 8 >= need.length);
+  bars.forEach(function (k) { var d = GR.data[k]; if (d && d.tf === tf && !d.error) gDraw(k, d); });   // 先畫上次存下來的（即使舊一點），新資料到了再換掉
+  var left = need.length, done = function () { gLive(bars.map(function (k) { return GR.data[k]; }).filter(Boolean)); gCacheSave(); };
+  if (!left) { done(); return; }
+  var got = function (list) {
+    if (!GR.on) return; var meta = P.gmeta || {}, moved = false;
+    (list || []).forEach(function (d) { d.at = Date.now(); GR.data[d.key] = d; if (!d.error) { var col = gIsCmd(d.key) ? 'm' : d.market === 'CRYPTO' ? 'c' : d.market === 'TW' ? 't' : 'u'; if (meta[d.key] !== col) { meta[d.key] = col; moved = true; } } gDraw(d.key, d); });
+    if (moved) { P.gmeta = meta; save_(true); }
+    left -= (list || []).length; if (left <= 0) done();
+  };
+  var srv = [];
+  need.forEach(function (k) { if (gBnSym(k)) gBn(k, tf, function (d) { if (d) got([d]); else run('webBars', [[k], tf], function (r) { got(r && r.length ? r : [{ key: k, error: '資料暫時抓不到' }]); }); }); else srv.push(k); });   // 加密貨幣直接向 Binance 抓，不經過伺服器
+  for (var i = 0; i < srv.length; i += 3) (function (part) { run('webBars', [part, tf], function (r) { got(r && r.length ? r : part.map(function (k) { return { key: k, error: '資料暫時抓不到' }; })); }); })(srv.slice(i, i + 3));   // 每 3 個一批並行，先到先畫
+}
+function gBnSym(k) { var m = /^([A-Z0-9]+)\.P$/i.exec(k); if (m) return { f: 1, s: m[1].toUpperCase() + 'USDT', b: m[1].toUpperCase() }; m = /^([A-Z0-9]+)-USD$/i.exec(k); if (m && !/^(USDT|USDC)$/i.test(m[1])) return { f: 0, s: m[1].toUpperCase() + 'USDT', b: m[1].toUpperCase() }; return null; }
+function gBn(k, tf, cb) {
+  var x = gBnSym(k), base = x.f ? 'https://fapi.binance.com/fapi/v1/' : 'https://data-api.binance.vision/api/v3/', ok = function (r) { if (!r.ok) throw 0; return r.json(); };
+  Promise.all([fetch(base + 'klines?symbol=' + x.s + '&interval=' + BNIV[tf] + '&limit=300').then(ok), fetch(base + 'ticker/24hr?symbol=' + x.s).then(ok)]).then(function (a) {
+    var K = a[0], T = a[1]; if (!Array.isArray(K) || !K.length) throw 0;
+    var px = +T.lastPrice, dec = String(T.lastPrice).split('.')[1] || '', dp = Math.min(10, x.f ? dec.length : Math.max(dec.replace(/0+$/, '').length, px >= 1000 ? 2 : px >= 1 ? 4 : px >= 0.01 ? 6 : 8));
+    cb({ key: k, title: x.f ? x.s + ' 永續' : x.b + ' 現貨', sym: x.f ? x.b + '-PERP' : x.b + '-USD', market: 'CRYPTO', perp: !!x.f, code: x.f ? x.b + '.P' : x.b, dp: dp, tf: tf,
+      q: { price: px, prev: +T.openPrice, chg: +T.priceChange, pct: +T.priceChangePercent, high: +T.highPrice, low: +T.lowPrice, h24: true },
+      t: K.map(function (r) { return r[0] / 1000 + 8 * 3600; }), o: K.map(function (r) { return +r[1]; }), h: K.map(function (r) { return +r[2]; }), l: K.map(function (r) { return +r[3]; }), c: K.map(function (r) { return +r[4]; }), v: K.map(function (r) { return +r[7]; }) });
+  })['catch'](function () { cb(null); });
+}
+function gCacheLoad() {   // 多圖資料存在這台裝置：下次打開立刻畫出來
+  if (gCacheLoad.done) return; gCacheLoad.done = 1;
+  try { var o = JSON.parse(localStorage.getItem('iaGrid') || '{}'); Object.keys(o).forEach(function (k) { if (!GR.data[k]) { o[k].at = 0; GR.data[k] = o[k]; } }); } catch (e) {}
+}
+function gCacheSave() {
+  try { var o = {}; gList().forEach(function (k) { var d = GR.data[k]; if (!d || d.error || !d.t) return; var n = d.t.length, s0 = Math.max(0, n - 200), sl = function (a) { return a.slice(s0); }; o[k] = { key: d.key, title: d.title, sym: d.sym, market: d.market, perp: d.perp, code: d.code, dp: d.dp, tf: d.tf, q: d.q, t: sl(d.t), o: sl(d.o), h: sl(d.h), l: sl(d.l), c: sl(d.c), v: sl(d.v) }; }); localStorage.setItem('iaGrid', JSON.stringify(o)); } catch (e) {}
+}
+function gWheel(box, ch) {   // 滾輪＝往下捲動頁面；按住 Ctrl（Mac：⌘）＋滾輪＝縮放這張 K 線
+  box.addEventListener('wheel', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault(); var ts = ch.timeScale(), r = ts.getVisibleLogicalRange(); if (!r) return;
+    var w = (r.to - r.from) * (e.deltaY > 0 ? 1.15 : 0.87); w = Math.max(10, Math.min(2000, w)); ts.setVisibleLogicalRange({ from: r.to - w, to: r.to });
+  }, { passive: false });
+}
+function gShield(card, box) {   // TradingView 圖表會吃掉滾輪：蓋一層透明遮罩，點一下才操作圖表，滑鼠離開就恢復
+  var sh = document.createElement('div'); sh.className = 'gshield'; sh.innerHTML = '<span>點一下操作圖表</span>'; box.style.position = 'relative'; box.appendChild(sh);
+  sh.onclick = function () { sh.style.display = 'none'; };
+  card.addEventListener('mouseleave', function () { sh.style.display = ''; });
 }
 function gTv(k) {
   var el = document.querySelector('#gBody .gcard[data-k="' + k + '"]'); if (!el) return;
   el.querySelector('.gname').textContent = gTvName(k);
   el.querySelector('.gtag').innerHTML = '<span class="tag" style="background:var(--pn2);color:var(--sb)">TradingView</span>';
-  var box = el.querySelector('.gchart'), id = 'gtv' + Math.random().toString(36).slice(2, 8); box.innerHTML = '<div id="' + id + '" style="height:100%"></div>';
+  var box = el.querySelector('.gchart'), id = 'gtv' + Math.random().toString(36).slice(2, 8); box.innerHTML = '<div id="' + id + '" style="height:100%"></div>'; if (matchMedia('(hover:hover)').matches) gShield(el, box);
   var go = function () { try { new TradingView.widget({ container_id: id, symbol: k, interval: { '5m': '5', '15m': '15', '30m': '30', '1h': '60', '4h': '240', '1d': 'D', '1wk': 'W' }[P.gtf || '15m'] || '15', autosize: true,
     theme: /light|paper/.test(P.theme) ? 'light' : 'dark', style: '1', locale: 'zh_TW', timezone: 'Asia/Taipei', hide_top_toolbar: true, hide_legend: false, hide_side_toolbar: true, allow_symbol_change: false, save_image: false }); } catch (e) { box.innerHTML = '<div class="note" style="padding:20px">TradingView 圖表載入失敗</div>'; } };
   if (window.TradingView) go(); else { var w = gTv.q || (gTv.q = []); w.push(go); if (w.length === 1) { var sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/tv.js'; sc.onload = function () { gTv.q.forEach(function (f) { f(); }); gTv.q = []; }; sc.onerror = function () { box.innerHTML = '<div class="note" style="padding:20px">無法連到 TradingView</div>'; }; document.head.appendChild(sc); } }
@@ -2121,7 +2205,8 @@ function gDraw(k, d) {
   var o = gCalc(d), s = d, pf = { type: 'price', precision: d.dp, minMove: Math.pow(10, -d.dp) };
   var ch = LC.createChart(box, { autoSize: true, layout: { background: { color: css('--bg') }, textColor: tx, fontSize: Math.max(10, P.fs - 3), panes: { separatorColor: ln, enableResize: false } },
     grid: { vertLines: { color: 'transparent' }, horzLines: { color: P.grid ? css('--grid') : 'transparent' } }, rightPriceScale: { borderColor: ln, scaleMargins: { top: 0.1, bottom: 0.08 } },
-    timeScale: { borderColor: ln, timeVisible: !/1d|1wk/.test(d.tf), rightOffset: 4 }, crosshair: { mode: 0 }, handleScroll: { vertTouchDrag: false } });
+    timeScale: { borderColor: ln, timeVisible: !/1d|1wk/.test(d.tf), rightOffset: 4 }, crosshair: { mode: 0 }, handleScroll: { vertTouchDrag: false, mouseWheel: false }, handleScale: { mouseWheel: false } });
+  gWheel(box, ch);
   var ms = ch.addSeries(LC.CandlestickSeries, { upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceFormat: pf });
   ms.setData(s.t.map(function (t, j) { return { time: t, open: s.o[j], high: s.h[j], low: s.l[j], close: s.c[j] }; }));
   if (o.mk && LC.createSeriesMarkers) LC.createSeriesMarkers(ms, o.mk.slice(-15));
@@ -2247,12 +2332,13 @@ var GSRC = 'watch';
 function gEdit() {
   var list = gList(), by = { u: [], c: [], t: [], m: [], o: [] }; list.forEach(function (k) { by[gColOf(k)].push(k); });
   var nm = function (k) { if (gIsTv(k)) return gTvName(k); var d = GR.data[k]; return d && d.title ? d.title : k; };
-  $('gEditPop').innerHTML = '<div style="display:flex;align-items:center;gap:8px"><h4 style="margin:0;flex:1">✎ 編輯多張圖表（' + list.length + '／36）</h4><button id="gEdClose">✕ 完成</button></div>' +
-    '<div class="note" style="margin:6px 0">按住右邊 ☰ 拖曳排序、⤒ 置頂、✕ 移除；商品會自動放進對應的欄（美股・國際／加密貨幣／台股）。</div>' +
-    '<div id="gEdList">' + GCOLS.map(function (c) { return '<div class="sec" style="margin-top:6px">' + c[1] + ' <span class="note">(' + by[c[0]].length + ')</span></div><div class="gegrp" data-c="' + c[0] + '">' + by[c[0]].map(function (k) { return '<div class="gerow" data-k="' + k + '"><span style="flex:1;min-width:0"><b>' + nm(k) + '</b> <span class="note">' + k.replace(/^CRYPTOCAP:/, '') + '</span></span><span class="gtop" title="置頂">⤒</span><span class="gx" title="移除">✕</span><span class="dh gdh" title="按住拖曳排序">☰</span></div>'; }).join('') + '</div>'; }).join('') + '</div>' +
-    '<h4 style="margin:14px 0 6px">➕ 從清單加入</h4><div style="display:flex;gap:6px;position:relative"><input id="gAdd" placeholder="搜尋：2330、NVDA、BTC、1000PEPE.P" style="flex:1;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px"><div id="gSug" class="gsug"></div></div>' +
-    '<div class="tabs" id="gSrcTabs" style="border:0;padding:6px 0"></div><div id="gSrc" style="max-height:34vh;overflow:auto"></div>';
-  openPop('gEditPop');
+  var sc0 = $('gEdScroll') ? $('gEdScroll').scrollTop : 0, ss0 = $('gSrc') ? $('gSrc').scrollTop : 0;
+  $('gEditPop').innerHTML = '<div class="gedw"><div class="gedh"><h4 style="margin:0;flex:1">✎ 編輯多張圖表（' + list.length + '／36）</h4><button id="gEdClose" class="on">✓ 完成</button></div>' +
+    '<div class="note" style="padding:0 14px 6px">按住右邊 ☰ 拖曳排序、⤒ 置頂、✕ 移除；商品會自動放進對應的欄。</div>' +
+    '<div id="gEdScroll"><div id="gEdList">' + GCOLS.map(function (c) { return '<div class="sec" style="margin-top:6px">' + c[1] + ' <span class="note">(' + by[c[0]].length + ')</span></div><div class="gegrp" data-c="' + c[0] + '">' + by[c[0]].map(function (k) { return '<div class="gerow" data-k="' + k + '"><span style="flex:1;min-width:0"><b>' + nm(k) + '</b> <span class="note">' + k.replace(/^CRYPTOCAP:/, '') + '</span></span><span class="gtop" title="置頂">⤒</span><span class="gx" title="移除">✕</span><span class="dh gdh" title="按住拖曳排序">☰</span></div>'; }).join('') + '</div>'; }).join('') + '</div></div><div class="gedadd">' +
+    '<h4 style="margin:0 0 6px">➕ 從清單加入</h4><div style="display:flex;gap:6px;position:relative"><input id="gAdd" placeholder="搜尋：2330、NVDA、BTC、1000PEPE.P" style="flex:1;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px"><div id="gSug" class="gsug"></div></div>' +
+    '<div class="tabs" id="gSrcTabs" style="border:0;padding:6px 0"></div><div id="gSrc"></div></div></div>';
+  openPop('gEditPop'); $('gEdScroll').scrollTop = sc0;
   var save = function () { P.grid = Array.prototype.map.call(document.querySelectorAll('#gEdList .gerow'), function (x) { return x.getAttribute('data-k'); }); save_(true); };
   var add = function (k) { if (!k) return; var l = gList(); if (l.indexOf(k) >= 0) { toast('已經在清單裡'); return; } if (l.length >= 36) { toast('最多 36 個'); return; } l.push(k); P.grid = l; save_(true); gEdit(); };
   $('gEdClose').onclick = function () { closePops(); gLoad(); };
@@ -2264,7 +2350,7 @@ function gEdit() {
     h.onpointerdown = function (e) {
       e.preventDefault(); var row = h.parentNode, box = row.parentNode, rc = row.getBoundingClientRect(), dy = e.clientY - rc.top;
       var gh = row.cloneNode(true); gh.className = 'gerow gghost'; gh.style.width = rc.width + 'px'; gh.style.left = rc.left + 'px'; gh.style.top = rc.top + 'px'; document.body.appendChild(gh);   // 跟著游標走的殘影
-      row.classList.add('drag'); var sc = $('gEditPop');
+      row.classList.add('drag'); var sc = $('gEdScroll');
       var mv = function (ev) { gh.style.top = (ev.clientY - dy) + 'px'; var pr = sc.getBoundingClientRect(); if (ev.clientY < pr.top + 40) sc.scrollTop -= 12; else if (ev.clientY > pr.bottom - 40) sc.scrollTop += 12; var rows = Array.prototype.slice.call(box.children), y = ev.clientY; for (var i = 0; i < rows.length; i++) { var r = rows[i].getBoundingClientRect(); if (rows[i] !== row && y > r.top && y < r.bottom) { box.insertBefore(row, y < r.top + r.height / 2 ? rows[i] : rows[i].nextSibling); break; } } };
       var upf = function () { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', upf); gh.remove(); row.classList.remove('drag'); save(); };
       document.addEventListener('pointermove', mv); document.addEventListener('pointerup', upf);
@@ -2276,12 +2362,12 @@ function gEdit() {
     $('gSrcTabs').innerHTML = srcs.map(function (x) { return '<button class="' + (x[0] === GSRC ? 'on' : '') + '" data-s="' + x[0] + '">' + x[1] + '</button>'; }).join('');
     each('#gSrcTabs button', function (b) { b.onclick = function () { GSRC = b.getAttribute('data-s'); showSrc(); }; });
     var m = GSRC === 'chain' ? { rows: [], cx: CHAIN_ROWS.filter(function (r) { return r[0] === 'tv'; }).map(function (r) { return { key: r[1], name: r[2], sub: r[3].replace(/・?TradingView.*$/, '') || '市場指標' }; }) } : MK[GSRC], have = gList();
-    if (!m) { $('gSrc').innerHTML = '<div class="note" style="padding:10px">⏳ 載入中…</div>'; var c0 = GSRC; if (c0 === 'watch') run('webWatch', [TOKEN], function (w) { W = w; MK.watch = { rows: w.list, at: Date.now() }; if (GSRC === c0) showSrc(); }, true); else run('webMarkets', [c0], function (r) { r.at = Date.now(); MK[c0] = r; if (GSRC === c0) showSrc(); }, true); return; }
+    if (!m) { $('gSrc').innerHTML = '<div class="note" style="padding:10px"><i class="spn"></i>載入中…</div>'; var c0 = GSRC; if (c0 === 'watch') run('webWatch', [TOKEN], function (w) { W = w; MK.watch = { rows: w.list, at: Date.now() }; if (GSRC === c0) showSrc(); }, true); else run('webMarkets', [c0], function (r) { r.at = Date.now(); MK[c0] = r; if (GSRC === c0) showSrc(); }, true); return; }
     var cxr = (GSRC === 'crypto' || GSRC === 'chain') && m.cx ? m.cx.map(function (x) { var on = have.indexOf(x.key) >= 0; return '<div class="gerow"><span style="flex:1;min-width:0"><b>' + x.name + '</b> <span class="note">' + x.sub + '・TradingView</span></span><button class="ebtn gsadd" data-k="' + x.key + '"' + (on ? ' disabled' : '') + '>' + (on ? '✓ 已加入' : '＋') + '</button></div>'; }).join('') : '';
     $('gSrc').innerHTML = cxr + (m.idx || []).concat(m.rows || []).filter(function (r) { return r.sym; }).map(function (r) { var on = have.indexOf(r.key) >= 0; return '<div class="gerow"><span style="flex:1;min-width:0"><b>' + (/^(US|CRYPTO)$/.test(mk(r)) ? r.sub : r.name) + '</b> <span class="note">' + (/^(US|CRYPTO)$/.test(mk(r)) ? r.name : r.sub) + '</span></span><span class="' + cls(r.pct) + '" style="font-size:.85em">' + pct(r.pct) + '</span><button class="ebtn gsadd" data-k="' + r.key + '"' + (on ? ' disabled' : '') + '>' + (on ? '✓ 已加入' : '＋') + '</button></div>'; }).join('') || '<div class="note">清單是空的</div>';
     each('#gSrc .gsadd', function (b) { b.onclick = function () { add(b.getAttribute('data-k')); }; });
   };
-  showSrc();
+  showSrc(); if ($('gSrc')) $('gSrc').scrollTop = ss0;
 }
 function gBind() {
   $('gridBtn').onclick = function () { gOpen(); };
@@ -2304,7 +2390,8 @@ function renderDetail() {
     (q.high != null ? '<div><span>' + (q.h24 ? '24h 最高' : '最高') + '</span><span id="dHi">' + fmt(q.high, dp) + '</span></div><div><span>' + (q.h24 ? '24h 最低' : '最低') + '</span><span id="dLo">' + fmt(q.low, dp) + '</span></div>' : '') +
     (q.vol ? '<div><span>成交量</span><span>' + big(q.vol) + '</span></div>' : '') + '<div><span>ATR</span><span>' + fmt(v.atr) + '</span></div></div>' +
     (pos != null ? '<div style="margin-top:8px" class="note">52 週區間</div><div class="rng"><i style="left:calc(' + pos + '% - 1px)"></i></div><div style="display:flex;justify-content:space-between" class="note"><span>' + fmt(lo) + '</span><span>' + pos.toFixed(0) + '%</span><span>' + fmt(hi) + '</span></div>' : '') +
-    '<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--pn)"><b style="color:' + oc(d.ov.color) + '">' + d.ov.label + '</b><div class="note">' + d.a.summary + '</div></div>';
+    '<div style="margin-top:8px;padding:8px;border-radius:8px;background:var(--pn)"><b style="color:' + oc(d.ov.color) + '">' + d.ov.label + '</b><div class="note">' + d.a.summary + '</div></div><div id="ddesc"></div>';
+  try { tDesc(); } catch (e) {}
 }
 
 /* ---------- 右側：市場清單 ---------- */
@@ -2320,8 +2407,8 @@ function setCat(c) {
   var m = MK[c];
   if (m) renderList(m);
   if (!m || Date.now() - m.at > 50000) {
-    if (!m) { $('mlist').innerHTML = '<div class="note" style="padding:12px">⏳ 載入中…</div>'; $('mhead').innerHTML = ''; }
-    if (c === 'watch') run('webWatch', [TOKEN], function (w) { W = w; MK.watch = { rows: w.list, at: Date.now() }; if (CAT === 'watch' && !DRAG) renderList(MK.watch); renderStar(); }, true);
+    if (!m) { $('mlist').innerHTML = '<div class="note" style="padding:12px"><i class="spn"></i>載入中…</div>'; $('mhead').innerHTML = ''; }
+    if (c === 'watch') { var tw0 = Date.now(); run('webWatch', [TOKEN], function (w) { if (tw0 < WEDIT || DRAG) return; W = w; MK.watch = { rows: w.list, at: Date.now() }; if (CAT === 'watch' && !DRAG) renderList(MK.watch); renderStar(); }, true); }
     else run('webMarkets', [c], function (r) { r.at = Date.now(); MK[c] = r; if (CAT === c) renderList(r); }, true);
   }
 }
@@ -2412,7 +2499,9 @@ function mkSym(s) { return mk({ sym: s }); }
 function mk(r) { return /\.TWO?$|^\^TWII$|^\^TWOII$/.test(r.sym) ? 'TW' : /-USD$|-PERP$/.test(r.sym) ? 'CRYPTO' : /^[A-Z][A-Z.\-]{0,6}$/.test(r.sym) ? 'US' : 'X'; }
 function items() { return Array.prototype.map.call($('mlist').children, function (x) { return x.classList.contains('mrow0') ? '#' + x.getAttribute('data-sec') : x.getAttribute('data-s'); }).filter(Boolean); }
 function saveWatch() { saveItems(items()); }
-function saveItems(it) { run('webWatchSave', [TOKEN, it], function (w) { if (w.error) { toast('⚠️ ' + w.error); return; } setW(w); toast('✅ 已儲存（LINE「我的自選」也同步）'); }); }
+var WEDIT = 0;
+function saveItems(it) { WEDIT = Date.now(); var my = saveItems.seq = (saveItems.seq || 0) + 1; run('webWatchSave', [TOKEN, it], function (w) { if (w.error) { toast('⚠️ ' + w.error); return; } if (my !== saveItems.seq || DRAG) return;   // 只採用最後一次儲存的結果，避免順序被舊資料蓋回去
+    setW(w); toast('✅ 已儲存（LINE「我的自選」也同步）'); }); }
 function setW(w) { W = w; MK.watch = { rows: w.list, at: Date.now() }; if (CAT === 'watch') renderList(MK.watch); renderStar(); [CB, CC, CD].forEach(starX); }
 function pick(k) { if (/^CRYPTOCAP:/.test(k)) { tvShow(actCx(), k, k.replace(/^CRYPTOCAP:/, '')); return; } if (SPLIT && ACT !== 'A' && EX[ACT]) loadX(EX[ACT], k); else { tvHide('A'); load(k); if (!isDesk()) mvSet('chart'); } }
 /* ---------- 清單即時更新：加密貨幣、永續合約用 Binance 全市場行情（約每秒），股票每 15 秒 ---------- */
@@ -2476,8 +2565,13 @@ function dragStart(e) {
   var row = e.target.closest('.mrow, .mrow0'), list = $('mlist'), isSec = row.classList.contains('mrow0');
   var group = [row];
   if (isSec) { var nx = row.nextElementSibling; while (nx && !nx.classList.contains('mrow0')) { group.push(nx); nx = nx.nextElementSibling; } }
-  group.forEach(function (g) { g.classList.add('drag'); }); DRAG = row;
+  var rc = row.getBoundingClientRect(), dy = e.clientY - rc.top, gh = document.createElement('div');   // 跟著游標走的殘影
+  gh.className = 'mghost'; gh.style.width = rc.width + 'px'; gh.style.left = rc.left + 'px'; gh.style.top = rc.top + 'px';
+  group.slice(0, 4).forEach(function (g) { gh.appendChild(g.cloneNode(true)); }); if (group.length > 4) gh.insertAdjacentHTML('beforeend', '<div class="note" style="padding:4px 10px">…共 ' + (group.length - 1) + ' 檔</div>');
+  document.body.appendChild(gh);
+  group.forEach(function (g) { g.classList.add('drag'); }); DRAG = row; WEDIT = Date.now();
   var move = function (ev) {
+    gh.style.top = (ev.clientY - dy) + 'px';
     var y = ev.clientY, rows = Array.prototype.slice.call(list.children).filter(function (x) { return group.indexOf(x) < 0 && x.style.display !== 'none'; });
     if (isSec) {   // 分類只能放在其他分類的前面或最後
       var secs = rows.filter(function (x) { return x.classList.contains('mrow0'); }), target = null;
@@ -2492,7 +2586,7 @@ function dragStart(e) {
   };
   var up = function () {
     document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
-    group.forEach(function (g) { g.classList.remove('drag'); }); DRAG = null; saveWatch();
+    gh.remove(); group.forEach(function (g) { g.classList.remove('drag'); }); DRAG = null; saveWatch();
   };
   document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 }
@@ -2583,11 +2677,11 @@ $('q').onblur = function () { setTimeout(function () { SG = []; sugRender(); if 
 /* ---------- ETF 成分股（指標介紹分頁） ---------- */
 var ETFD = {};
 function tDesc() {
-  var d = DF, h = d.info.desc ? '<div style="line-height:1.7">' + d.info.desc + '</div>' : (d.info.etf ? '' : '<div class="note">這個商品暫時沒有介紹。</div>');
+  var d = DF, h = d.info.desc ? '<div style="line-height:1.7">' + d.info.desc + '</div>' : '';
   if (d.info.etf) {
     var k = d.info.key, e = ETFD[k];
     h += '<div style="margin-top:10px;padding:10px;border-radius:8px;background:var(--pn);line-height:1.7"><b>💡 什麼是 ETF？</b><br>ETF（指數股票型基金）是把一籃子股票包成一檔，像買股票一樣在交易所買賣。買一張 0050，就等於同時持有台灣市值前 50 大公司。<br>・優點：自動分散風險、費用低、不用自己挑股票。<br>・要注意：追蹤的指數漲跌就是你的漲跌；高股息 ETF 看的是配息，不一定漲得多；槓桿型（例如正 2、TQQQ）長期持有會有耗損。</div>';
-    if (!e) { h += '<div class="note" style="margin-top:8px">⏳ 讀取成分股…</div>'; run('webEtf', [k], function (r) { ETFD[k] = r; if (BTAB === 'desc' && DF.info.key === k) tDesc(); }, true); }
+    if (!e) { h += '<div class="note" style="margin-top:8px">⏳ 讀取成分股…</div>'; run('webEtf', [k], function (r) { ETFD[k] = r; if (DF.info.key === k) tDesc(); }, true); }
     else if (e.list && e.list.length) {
       var mx = Math.max.apply(null, e.list.map(function (x) { return x.w || 0; })) || 1;
       h += '<h4 style="margin-top:12px">📦 前 ' + e.list.length + ' 大成分股' + (e.date ? '（' + e.date + '）' : '') + '</h4><table>' + e.list.map(function (x, i) {
@@ -2595,8 +2689,8 @@ function tDesc() {
       }).join('') + '</table><div class="note" style="margin-top:6px">資料來源：' + e.src + '。點公司名稱可以直接看它的 K 線。</div>';
     } else h += '<div class="note" style="margin-top:8px">暫時抓不到這檔 ETF 的成分股。</div>';
   }
-  $('bp').innerHTML = h;
-  each('#bp .etfr', function (r) { r.onclick = function () { var c = r.getAttribute('data-k'); if (c) pick(c); }; });
+  var box = $('ddesc'); if (!box) return; box.innerHTML = h ? '<h4 style="margin:12px 0 6px">📘 商品介紹</h4>' + h : '';
+  each('#ddesc .etfr', function (r) { r.onclick = function () { var c = r.getAttribute('data-k'); if (c) pick(c); }; });
 }
 /* ---------- 事件綁定 ---------- */
 $('go').onclick = function () { if (!isDesk() && !$('tb').classList.contains('sopen')) { $('tb').classList.add('sopen'); $('q').focus(); return; } var v = $('q').value.trim(); if (!isDesk() && !v) { $('tb').classList.remove('sopen'); return; } if (v) { pick(v); $('q').value = ''; $('q').blur(); SG = []; sugRender(); } };
@@ -2619,6 +2713,8 @@ setInterval(function () {   // 每分鐘自動更新目前商品與清單
 
 /* ---------- 啟動 ---------- */
 applyTheme(); $('ctype').value = P.ctype; if (P.bmin && innerWidth >= 820 && !VIEW0) $('bottom').classList.add('min');
+if (VIEW0 && BTOLD[VIEW0]) VIEW0 = BTOLD[VIEW0];
+if (P.btab && BTOLD[P.btab]) P.btab = BTOLD[P.btab];
 if (VIEW0 && BT.some(function (b) { return b[0] === VIEW0; })) BTAB = VIEW0; else if (P.btab && BT.some(function (b) { return b[0] === P.btab; })) BTAB = P.btab;
 if (P.draws && !Object.keys(DRAWS).length) DRAWS = P.draws;   // 從卡片的「大趨勢／新聞／AI 解讀」按鈕開啟 → 直接到該分頁
 (function () { var g0 = VIEW0 ? RAILG.filter(function (g) { return g[3].indexOf(VIEW0) >= 0; })[0] : null; RP = g0 ? g0[0] : (P.rp && RAILG.some(function (g) { return g[0] === P.rp; }) ? P.rp : 'list'); placeBottom.w = isDesk(); placeBottom(); })();
