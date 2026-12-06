@@ -83,6 +83,15 @@
   }
   /* 主體 */
   #main { display:grid; grid-template-columns:1fr 340px; height:calc(100vh - 47px); min-height:560px; }
+  @media (min-width:821px) {   /* 整個畫面固定一頁：工具列幾排都一樣，下面的圖表、清單、直列自動縮到剩下的高度 */
+    html, body { height:100%; overflow:hidden; }
+    body { display:flex; flex-direction:column; height:100vh; }
+    #tb { flex:0 0 auto; position:relative; }
+    #main { flex:1 1 0; height:auto; min-height:0; }
+    #left, #side, #rail { min-height:0; }
+    #side { overflow:hidden; }
+    body.split4 #chartWrap, body.split4.srow #chartWrap { height:auto !important; flex:1 1 0 !important; min-height:0; }
+  }
   #left { display:flex; flex-direction:column; min-width:0; border-right:1px solid var(--ln); }
   #chartWrap { position:relative; flex:1; min-height:300px; display:flex; }
   #chart { position:absolute; inset:0; }
