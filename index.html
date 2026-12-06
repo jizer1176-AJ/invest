@@ -312,6 +312,9 @@
   /* ===== 手機版 v3：上方精簡、下方固定分類列，K 線佔滿中間 ===== */
   #tb2 { display:flex; align-items:center; gap:4px; flex:1 1 100%; order:10; margin:4px -10px -6px; padding:4px 10px; border-top:1px solid var(--ln); }
   #drawBtn { display:none; }
+  #left > #tb2 { margin:0; padding:0 10px; flex:0 0 40px; height:40px; border-top:0; border-bottom:1px solid var(--ln); order:0; overflow-x:auto; scrollbar-width:none; }
+  #left > #tb2::-webkit-scrollbar { display:none; }
+  #left > #tb2 ~ #dwBar { top:40px; }
   #views { border:1px solid var(--ln); border-radius:8px; padding:2px; }
   #views button { padding:4px 10px; } #views button.on { background:var(--pn2); color:var(--tx); font-weight:700; }
   #hst { display:flex; gap:18px; margin-left:14px; font-variant-numeric:tabular-nums; }
@@ -554,9 +557,14 @@ setInterval(function () {   // 價格旁的小圓點：綠＝逐筆成交即時�
   el.style.color = st === 2 ? '#26a69a' : st === 1 ? '#f7c948' : 'var(--sb)'; el.title = st === 2 ? '即時：逐筆成交 ' + rate + ' 筆／秒' : st === 1 ? '即時：K 線推播（約每 0.25 秒）' : cr ? '備援更新中' : '股市報價（每 5 秒）';
 }, 1000);   // 分頁標題每 0.5 秒跟著藍框那張圖更新（背景分頁也會更新）
 var PXT = {};
+function fmtCh(x, dp) {   // 很小的價差用 0.0₆23 的寫法，避免欄位被撐開
+  if (x == null || !isFinite(x)) return '—'; var a = Math.abs(x), sg = x > 0 ? '+' : x < 0 ? '-' : '';
+  if (a > 0 && a < 0.0001) { var z = Math.floor(-Math.log10(a)), d = String(Math.round(a * Math.pow(10, z + 3))).slice(0, 3).replace(/0+$/, ''); return sg + '0.0' + String(z).split('').map(function (c) { return '₀₁₂₃₄₅₆₇₈₉'[+c]; }).join('') + d; }
+  return sg + fmt(a, dp);
+}
 function chSet(el, price, pc, dp) {   // 清單的「漲跌」欄（價差）
   var a = el.querySelector('.ch'); if (!a || pc == null || !(price > 0)) return; var ch = price - price / (1 + pc / 100);
-  if (dp == null) dp = price >= 100 ? 2 : price >= 1 ? 4 : price >= 0.01 ? 6 : 8; a.textContent = (ch > 0 ? '+' : '') + fmt(ch, dp); a.className = 'c ch ' + cls(pc);
+  if (dp == null) dp = price >= 100 ? 2 : price >= 1 ? 4 : price >= 0.01 ? 6 : 8; a.textContent = fmtCh(ch, dp); a.className = 'c ch ' + cls(pc);
 }
 function pxSync(d, c, old) {
   var q = d.q, dp = d.info.dp, keys = [d.info.key];
@@ -1275,6 +1283,12 @@ $('ctBtn').onclick = function () {
   each('#ctPop button', function (b) { b.onclick = function () { $('ctype').value = b.getAttribute('data-v'); $('ctype').onchange(); closePops(); }; });
   openPop('ctPop', $('ctBtn'));
 };
+function placeTb2() {   // 電腦版：時間週期那一排只放在 K 線上方，右側清單和直列往上貼齊第一排
+  var t = $('tb2'); if (!t) return;
+  if (isDesk()) { if (t.parentNode !== $('left')) $('left').insertBefore(t, $('left').firstChild); }
+  else if (t.parentNode !== $('tb')) $('tb').appendChild(t);
+}
+placeTb2(); window.addEventListener('resize', function () { placeTb2(); });
 function placeViews() { var v = $('views'), t = $('tools'); if (!v) return; if (isDesk()) { if (v.parentNode !== $('tb')) $('tb').insertBefore(v, $('setBtn')); } else if (v.parentNode !== t) t.insertBefore(v, t.firstChild); }
 placeViews(); window.addEventListener('resize', placeViews);
 (function () {   // 自選清單和下方資訊之間的分隔線：可拖曳調整高度
@@ -2533,7 +2547,7 @@ function renderList(m) {
     var chv = r.chg != null ? r.chg : (r.price != null && r.pct != null ? r.price - r.price / (1 + r.pct / 100) : null);
     return '<div class="mrow' + (canDrag ? ' w' : '') + '" data-k="' + r.key + '" data-s="' + r.sym + '" title="' + String(r.name || '').replace(/"/g, '') + (r.sub && r.sub !== r.name ? '（' + r.sub + '）' : '') + (x ? '・' + x : '') + '"' + (COL ? ' style="display:none"' : '') + '>' + (canDrag ? '<span class="dh" title="按住拖曳排序">⋮⋮</span>' : '<span class="rk">' + (r.rank && so === 'cap' ? r.rank : n) + '</span>') +
       '<div class="n">' + logoOf(r.key, r.name, r.sym, r.market, r.img) + '<span class="nm">' + big1 + '</span>' + (r.stable ? ' <span class="tag" style="background:var(--pn2);color:var(--sb)">穩定幣</span>' : '') + (small && small !== big1 ? '<span class="s">' + small + '</span>' : '') + '</div>' +
-      '<div class="p">' + fmt(r.price, r.dp) + '</div><div class="c ch ' + cls(r.pct) + '">' + (chv == null ? '—' : (chv > 0 ? '+' : '') + fmt(chv, r.dp)) + '</div><div class="c pc ' + cls(r.pct) + '">' + pct(r.pct) + (EDIT ? ' <span class="del" title="刪除">✕</span>' : '') + '</div>' + (canDrag && !EDIT ? '<span class="rm" title="從自選移除">🗑</span>' : '') + '</div>';
+      '<div class="p">' + fmt(r.price, r.dp) + '</div><div class="c ch ' + cls(r.pct) + '">' + fmtCh(chv, r.dp) + '</div><div class="c pc ' + cls(r.pct) + '">' + pct(r.pct) + (EDIT ? ' <span class="del" title="刪除">✕</span>' : '') + '</div>' + (canDrag && !EDIT ? '<span class="rm" title="從自選移除">🗑</span>' : '') + '</div>';
   }).join('') || '<div class="note" style="padding:12px">' + (isW ? '清單是空的，按 ✏️ 編輯新增商品' : '清單是空的') + '</div>';
   if ($('mhk')) $('mhk').textContent = canDrag ? '' : '#';
   each('#mlist .mrow', function (el) { el.onclick = function (e) { if (e.target.classList.contains('dh')) return; if (e.target.classList.contains('del') || e.target.classList.contains('rm')) { e.stopPropagation(); el.style.transition = 'opacity .2s'; el.style.opacity = 0; setTimeout(function () { el.remove(); saveWatch(); }, 180); return; } pick(el.getAttribute('data-k')); }; });
