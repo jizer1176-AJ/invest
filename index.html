@@ -210,14 +210,21 @@
   .dwr { display:flex; align-items:center; gap:8px; margin:6px 0; flex-wrap:wrap; }
   .dwli { display:flex; gap:6px; align-items:center; padding:4px 2px; border-bottom:1px solid var(--ln); cursor:pointer; } .dwli:hover { background:var(--hv); }
   .dwtabs button.on { border-bottom:2px solid var(--ac); }
-  .lqc { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:var(--pn2); border-radius:10px; padding:10px 12px; margin-bottom:6px; position:relative; } .lqc div { display:flex; flex-direction:column; align-items:center; gap:2px; } .lqc b { font-size:1.1em; } .lqcov { position:absolute; right:8px; top:4px; font-size:.7em; color:var(--sb); }
+  .lqgrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:6px; }
+  .lqc { background:var(--pn2); border-radius:10px; padding:10px 12px; min-width:0; } .lqh { display:flex; justify-content:space-between; color:var(--sb); font-size:.85em; } .lqcov { font-size:.85em; color:var(--sb); }
+  .lqt { display:block; font-size:1.45em; margin:4px 0 6px; font-variant-numeric:tabular-nums; } .lqls { display:flex; justify-content:space-between; gap:6px; font-size:.86em; color:var(--sb); flex-wrap:wrap; } .lqls b { font-variant-numeric:tabular-nums; }
+  .lqbar { height:5px; border-radius:3px; background:#ef5350; margin-top:7px; overflow:hidden; } .lqbar i { display:block; height:100%; background:#26a69a; }
+  .lqsec { display:flex; align-items:baseline; gap:8px; margin:14px 0 6px; flex-wrap:wrap; }
+  .lqtbl { overflow-x:auto; } .lqtbl table { width:100%; border-collapse:collapse; font-size:.88em; min-width:560px; } .lqtbl th { color:var(--sb); font-weight:500; text-align:right; padding:6px 8px; border-bottom:1px solid var(--ln); } .lqtbl th:first-child, .lqtbl td:first-child { text-align:left; }
+  .lqtbl td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--ln); white-space:nowrap; font-variant-numeric:tabular-nums; line-height:1.5; } .lqtbl tr[data-c] { cursor:pointer; } .lqtbl tr[data-c]:hover, .lqtbl tr.on { background:var(--hv); }
+  @media (max-width:820px) { .lqgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } .lqt { font-size:1.25em; } }
   .lqtip { position:absolute; display:none; pointer-events:none; background:rgba(20,24,32,.92); color:#fff; border:1px solid var(--ln); border-radius:6px; padding:6px 8px; font-size:12px; line-height:1.5; z-index:5; }
   .spbody { position:absolute; top:34px; left:0; right:0; bottom:0; overflow:auto; padding:10px; }
   .spcard { background:var(--pn); border-radius:10px; padding:12px; }
   .sprow.cur { background:var(--hv); box-shadow:inset 3px 0 0 var(--ac); }
   .cdbig { display:flex; justify-content:center; gap:10px; margin:14px 0; } .cdbig div { background:var(--pn2); border-radius:10px; padding:10px 14px; min-width:64px; } .cdbig b { display:block; font-size:2.2em; font-variant-numeric:tabular-nums; } .cdbig span { color:var(--sb); font-size:.85em; }
   .mrt { border-collapse:collapse; font-size:.85em; width:100%; min-width:760px; } .mrt th, .mrt td { padding:5px 6px; text-align:center; border:1px solid var(--ln); white-space:nowrap; } .mrt tr.sum th, .mrt tr.sum td { font-weight:700; }
-  .lqlist { max-height:34vh; overflow:auto; margin-top:6px; } .lqr { display:grid; grid-template-columns:70px 70px 70px 1fr 90px; gap:6px; padding:4px 2px; border-bottom:1px solid var(--ln); font-size:.9em; align-items:center; }
+  .lqlist { max-height:34vh; overflow:auto; margin-top:6px; } .lqr { display:grid; grid-template-columns:64px minmax(72px,1fr) 64px minmax(0,1fr) 86px; gap:6px; padding:4px 2px; border-bottom:1px solid var(--ln); font-size:.9em; align-items:center; }
   .fedbars { display:flex; justify-content:center; align-items:flex-end; gap:18px; height:230px; margin-top:14px; } .fb { display:flex; flex-direction:column; align-items:center; gap:4px; } .fb i { width:56px; border-radius:4px 4px 0 0; display:block; } .fb span { font-size:.8em; color:var(--sb); }
   .fngc { width:110px; height:110px; border-radius:50%; border:8px solid; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:0 0 auto; } .fngc b { font-size:2em; }
   #backChip { position:fixed; left:50%; transform:translateX(-50%); bottom:18px; z-index:70; display:flex; gap:4px; background:var(--pn); border:1px solid var(--ac); border-radius:22px; padding:4px; box-shadow:0 6px 24px rgba(0,0,0,.45); }
@@ -260,6 +267,51 @@
     #detail { max-height:none; }
     .plan { grid-template-columns:1fr; }
   }
+
+  /* ===== 手機版 v3：上方精簡、下方固定分類列，K 線佔滿中間 ===== */
+  #tb2 { display:contents; }
+  #mnav { display:none; }
+  @media (max-width: 820px) {
+    html, body { height:100%; overflow:hidden; overscroll-behavior:none; }
+    body { display:flex; flex-direction:column; height:100vh; height:100dvh; }
+    #tb { flex:0 0 auto; flex-wrap:wrap; padding:4px 8px 0; gap:4px; position:relative; }
+    #symbox { flex:1 1 0; order:0; min-width:0; align-items:center; gap:6px; }
+    #nm { max-width:40vw; font-size:1.05em; }
+    #cd { display:none; }
+    #pcwrap { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; line-height:1.15; }
+    #px { font-size:1.08em; } #pc { font-size:.76em; }
+    #liveDot { margin-left:2px; }
+    .search { order:1; flex:0 0 auto; padding:0; border:0; background:transparent; }
+    .search input { display:none; }
+    #tb.sopen .search { position:absolute; left:6px; right:6px; top:4px; z-index:30; display:flex; background:var(--pn); border:1px solid var(--ac); padding:0 4px 0 10px; }
+    #tb.sopen .search input { display:block; flex:1; width:auto; padding:8px 0; }
+    #star, #setBtn { order:1; padding:5px 7px; }
+    #setBtn .tx { display:none; }
+    #tb2 { order:2; flex:1 1 100%; display:flex; align-items:center; gap:2px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; padding:1px 0 4px; }
+    #tb2::-webkit-scrollbar { display:none; }
+    #tb2 .sep { display:block; flex:0 0 1px; height:18px; margin:0 3px; }
+    #tfs { flex:0 0 auto; overflow:visible; } #tfs button { flex:0 0 auto; padding:5px 9px; }
+    #tools { flex:0 0 auto; flex-wrap:nowrap; display:flex; gap:2px; } #tools > * { flex:0 0 auto; padding:5px 8px; font-size:.92em; }
+    #main { flex:1 1 0; min-height:0; height:auto; display:block; position:relative; overflow:hidden; }
+    #left { height:100%; display:flex; flex-direction:column; }
+    #chartWrap, body.split #chartWrap, body.split4 #chartWrap { flex:1 1 0; height:auto; min-height:0; }
+    #left > #bottom, #side, #cats { display:none !important; }
+    body.mvL #side { display:flex !important; position:absolute; inset:0; z-index:15; border-top:0; }
+    body.mvL #mlist { max-height:none; flex:1 1 0; }
+    body.mvL #side #detail { display:none; }
+    body.mvA #left > #bottom { display:block !important; position:absolute; inset:0; z-index:15; background:var(--bg); height:auto; overflow-y:auto; border-top:0; }
+    body.mvA #btabs { position:sticky; top:0; z-index:2; background:var(--bg); }
+    body.mvA #bp, body.mvA #bottom.min #bp { display:block; max-height:none; overflow:visible; }
+    body.mvA #minBtn { display:none; }
+    #bottom #detail { border-top:0; border-bottom:1px solid var(--ln); max-height:none; }
+    #mnav { display:flex; flex:0 0 auto; gap:0; border-top:1px solid var(--ln); background:var(--bg); overflow-x:auto; scrollbar-width:none; padding:2px 2px calc(2px + env(safe-area-inset-bottom)); }
+    #mnav::-webkit-scrollbar { display:none; }
+    #mnav button { flex:0 0 auto; min-width:56px; display:flex; flex-direction:column; align-items:center; gap:1px; padding:5px 4px 4px; color:var(--sb); font-size:10.5px; line-height:1.2; border-radius:8px; }
+    #mnav button i { font-style:normal; font-size:18px; line-height:1.15; }
+    #mnav button.on { color:var(--ac); background:transparent; font-weight:700; }
+    #mnav .sep { flex:0 0 1px; background:var(--ln); margin:8px 2px; }
+    #backChip { bottom:72px; } #msg { bottom:76px; }
+  }
 </style>
 </head>
 <body>
@@ -268,7 +320,7 @@
   <div class="search" style="position:relative"><div id="sug"></div><input id="q" autocomplete="off" placeholder="搜尋：2330、NVDA、BTC、TRUMP、TRUMP.P（永續）" enterkeyhint="search"><button id="go">🔍</button></div>
   <button id="star" title="加入／移除追蹤">☆</button>
   <span class="sep"></span>
-  <div class="seg" id="tfs"></div>
+  <div id="tb2"><div class="seg" id="tfs"></div>
   <span class="sep"></span>
   <div id="tools" class="seg">
     <select id="ctype" title="圖表類型">
@@ -281,9 +333,9 @@
     <button id="drawBtn" title="畫水平線、趨勢線">✏️ 畫線</button>
     <button id="gridBtn" title="多張圖表：往下一次看一整排">▦ 多圖</button>
     <button id="lockBtn" title="鎖定／解鎖 K 線與成交量、MACD、RSI 之間的分隔線">🔒 分隔線</button><button id="splitBtn" title="分割畫面（電腦最多 4 個、手機 2 個）">▥ 分割</button><button id="slayBtn" title="四張圖的排列方式">⊞ 田字</button>
-  </div>
+  </div></div>
   <span class="grow"></span>
-  <button id="setBtn" title="外觀設定">⚙️ 外觀</button>
+  <button id="setBtn" title="外觀設定">⚙️<span class="tx"> 外觀</span></button>
 </div>
 
 <div id="main">
@@ -301,6 +353,7 @@
   </aside>
   <nav id="rail"></nav>
 </div>
+<nav id="mnav"></nav>
 
 <div id="grid" style="display:none">
   <div class="gbar"><button id="gBack" title="返回單一圖表">←</button><b style="font-size:1.1em">多張圖表</b>
@@ -454,7 +507,7 @@ function show(d) {
   D = d; SYM = d.info.key; TF = d.tf; tvHide('A');
   if (!CAT && !CAT0 && SYM0) setCat(catOf(d.info));
   render(newSym); setTitle();
-  if (VIEW0 && innerWidth < 820 && !show.scrolled) { show.scrolled = 1; setTimeout(function () { $('bottom').scrollIntoView({ behavior: 'smooth' }); }, 400); }
+  if (VIEW0 && !isDesk() && !show.scrolled) { show.scrolled = 1; setTimeout(function () { mvSet('ana'); }, 400); }
   if (MTFKEY !== d.info.sym) {
     MTFKEY = d.info.sym; MTF = null; if (BTAB === 'mtf') renderTab();
     var k = d.info.sym;
@@ -775,6 +828,24 @@ function liveInd(o) {
 
 /* ---------- TradingView 圖表（BTC.D、TOTAL2、TOTAL3、USDT.D 這類自己算不出歷史的指標）---------- */
 var TVW = {};
+/* ---------- 手機版：下方固定分類列 ---------- */
+var MV = 'chart';
+function mvSet(v) {
+  MV = v; var b = document.body; b.classList.toggle('mvL', v === 'list'); b.classList.toggle('mvA', v === 'ana');
+  var det = $('detail'), bt = $('bottom');
+  if (v === 'ana' && !isDesk()) { if (det.parentNode !== bt) bt.insertBefore(det, bt.firstChild); try { renderTabs(); renderTab(); } catch (e) {} }
+  else if (det.parentNode !== $('side')) $('side').appendChild(det);
+  renderMnav();
+  if (v === 'chart') setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
+}
+function renderMnav() {
+  var nv = $('mnav'); if (!nv) return;
+  nv.innerHTML = '<button data-v="chart" class="' + (MV === 'chart' ? 'on' : '') + '"><i>📈</i>圖表</button><button data-v="ana" class="' + (MV === 'ana' ? 'on' : '') + '"><i>🧭</i>分析</button><span class="sep"></span>' +
+    CATS.map(function (c) { var ic = CATI[c[0]] || ['•', c[1]]; return '<button data-c="' + c[0] + '" class="' + (MV === 'list' && CAT === c[0] ? 'on' : '') + '"><i>' + ic[0] + '</i>' + ic[1] + '</button>'; }).join('');
+  each('#mnav button[data-v]', function (b) { b.onclick = function () { mvSet(b.getAttribute('data-v')); }; });
+  each('#mnav button[data-c]', function (b) { b.onclick = function () { var c = b.getAttribute('data-c'); MV = 'list'; if (CAT !== c) setCat(c); mvSet('list'); }; });
+}
+window.addEventListener('resize', function () { if (isDesk() && MV !== 'chart') mvSet('chart'); });
 function tvShow(cx, sym, title) {
   if (window.spClear) spClear();
   var host = $(cx.wrap), id = 'tvw' + cx.id, box = $(id);
@@ -844,6 +915,7 @@ var RP = 'list';
 function isDesk() { return innerWidth >= 821; }
 function railGroup() { return isDesk() ? RAILG.filter(function (g) { return g[0] === RP; })[0] : null; }
 function renderRail() {   // 電腦版右側直列：上面是商品分類，下面是分析頁（取代原本下方的分頁）
+  try { renderMnav(); } catch (e) {}
   if (!$('rail')) return;
   $('rail').innerHTML = CATS.map(function (c) { var ic = CATI[c[0]] || ['•', c[1]]; return '<button data-c="' + c[0] + '" title="' + c[1].replace(/^\S+\s/, '') + '" class="' + (RP === 'list' && CAT === c[0] ? 'on' : '') + '"><i>' + ic[0] + '</i>' + ic[1] + '</button>'; }).join('') +
     '<div class="sep"></div>' + RAILG.map(function (g) { return '<button data-g="' + g[0] + '" title="' + g[3].map(function (k) { return (BT.filter(function (b) { return b[0] === k; })[0] || [0, k])[1]; }).join('・') + '" class="' + (RP === g[0] ? 'on' : '') + '"><i>' + g[1] + '</i>' + g[2] + '</button>'; }).join('');
@@ -1532,7 +1604,7 @@ function spList(c) {
     if (!m || Date.now() - SPD.macroAt > 600000) run('webUsMacro', [], function (r) { if (!r || r.error) return; SPD.macro = r; SPD.macroAt = Date.now(); if (CAT === 'macro') spList('macro'); }, true);
     if (!SPD.fed) run('webFedWatch', [], function (r) { SPD.fed = r; if (CAT === 'macro') spList('macro'); }, true);
   }
-  each('#mlist .sprow', function (el) { el.onclick = function () { var t = el.getAttribute('data-t'), k = el.getAttribute('data-k'); each('#mlist .sprow', function (x) { x.classList.toggle('cur', x === el); }); if (t === 'tv') tvShow(actCx(), k, el.getAttribute('data-n')); else spOpen(t === 'fred' ? 'fred:' + k : k, el.getAttribute('data-n')); if (innerWidth < 820) scrollTo({ top: 0, behavior: 'smooth' }); }; });
+  each('#mlist .sprow', function (el) { el.onclick = function () { var t = el.getAttribute('data-t'), k = el.getAttribute('data-k'); each('#mlist .sprow', function (x) { x.classList.toggle('cur', x === el); }); if (t === 'tv') tvShow(actCx(), k, el.getAttribute('data-n')); else spOpen(t === 'fred' ? 'fred:' + k : k, el.getAttribute('data-n')); if (!isDesk()) mvSet('chart'); }; });
 }
 function spPick(cols, re) { var ks = Object.keys(cols || {}), k = ks.filter(function (x) { return re.test(x); })[0]; if (k) return cols[k]; var sum = 0, n = 0; ks.forEach(function (x) { if (cols[x] != null) { sum += cols[x]; n++; } }); return n ? sum : null; }
 function spMoney(x) { var a = Math.abs(x), s = x < 0 ? '-' : ''; return s + '$' + (a >= 1e12 ? (a / 1e12).toFixed(2) + ' 兆' : a >= 1e8 ? (a / 1e8).toFixed(1) + ' 億' : a >= 1e4 ? (a / 1e4).toFixed(0) + ' 萬' : a.toFixed(0)); }
@@ -1825,30 +1897,99 @@ function spCg(body, src, tab0) {
   };
   render();
 }
+function lqMoney(x) { x = +x || 0; var a = Math.abs(x), s = x < 0 ? '-' : ''; return s + '$' + (a >= 1e8 ? (a / 1e8).toFixed(2) + ' 億' : a >= 1e6 ? Math.round(a / 1e4).toLocaleString() + ' 萬' : a >= 1e4 ? (a / 1e4).toFixed(1) + ' 萬' : Math.round(a).toLocaleString()); }
+var LQS = { r: null, at: 0, busy: 0 };
+function lqStats(cb) {   // 全網爆倉（伺服器向 Coinalyze 取，伺服器快取 4 分鐘；網頁 60 秒內不重抓）
+  if (LQS.r && Date.now() - LQS.at < 60000) return cb(LQS.r);
+  if (LQS.busy) return; LQS.busy = 1;
+  run('webLiq', ['stats'], function (r) { LQS.busy = 0; LQS.r = r; LQS.at = Date.now(); cb(r); }, true);
+  setTimeout(function () { LQS.busy = 0; }, 30000);
+}
+function lqRoll(c, hours) {   // c：{t,l,s}（5 分鐘），往回 hours 小時
+  var from = Date.now() / 1000 - hours * 3600, L = 0, S = 0;
+  for (var i = c.t.length - 1; i >= 0 && c.t[i] + 300 > from; i--) { L += c.l[i]; S += c.s[i]; }
+  return { L: L, S: S, T: L + S };
+}
+function lqCoin(r, coin) {   // 「全部」＝8 大幣種加總
+  if (coin) return r.coins[coin] || { t: [], l: [], s: [] };
+  var m = {}; Object.keys(r.coins).forEach(function (k) { var c = r.coins[k]; c.t.forEach(function (t, i) { var a = m[t] || (m[t] = [0, 0]); a[0] += c.l[i]; a[1] += c.s[i]; }); });
+  var ts = Object.keys(m).map(Number).sort(function (a, b) { return a - b; }); return { t: ts, l: ts.map(function (t) { return m[t][0]; }), s: ts.map(function (t) { return m[t][1]; }) };
+}
+function lqCard(lab, s, cov) {
+  var pl = s.T ? s.L / s.T * 100 : 50;
+  return '<div class="lqc"><div class="lqh"><span>' + lab + '爆倉</span>' + (cov != null ? '<span class="lqcov" title="這段時間網頁有開著、收到資料的比例">涵蓋 ' + cov.toFixed(0) + '%</span>' : '') + '</div><b class="lqt">' + lqMoney(s.T) + '</b>' +
+    '<div class="lqls"><span>多單 <b style="color:#26a69a">' + lqMoney(s.L) + '</b></span><span>空單 <b style="color:#ef5350">' + lqMoney(s.S) + '</b></span></div>' +
+    '<div class="lqbar"><i style="width:' + pl.toFixed(1) + '%"></i></div></div>';
+}
 function cgAll(el) {
-  var coin = cgAll.coin || '', list = ['', 'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'HYPE', 'BNB', 'SUI'];
+  var coin = cgAll.coin || '', list = ['', 'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'HYPE', 'BNB', 'SUI'], H = [[1, '1 小時'], [4, '4 小時'], [12, '12 小時'], [24, '24 小時']];
   var draw = function () {
-    if (!el.isConnected) { LQC.on = null; return; }
-    var rows = [[1, '1 小時'], [4, '4 小時'], [12, '12 小時'], [24, '24 小時']].map(function (h) { var s = lqSum(h[0], coin); return '<div class="lqc"><div><span class="note">' + h[1] + '爆倉</span><b>' + spMoney(s.T) + '</b></div><div><span class="note">多單爆倉</span><b style="color:#26a69a">' + spMoney(s.L) + '</b></div><div><span class="note">空單爆倉</span><b style="color:#ef5350">' + spMoney(s.S) + '</b></div><span class="lqcov" title="這段時間內網頁有開著、收到資料的比例">涵蓋 ' + s.cov.toFixed(0) + '%</span></div>'; }).join('');
-    var d24 = lqSum(24, ''), big = LQC.big;
-    var live = LQC.list.filter(function (x) { return !coin || String(x.s).indexOf(coin) === 0; }).slice(0, 50).map(function (x) { var long = x.S === 'SELL'; return '<div class="lqr"><span class="note">' + new Date(x.T).toLocaleTimeString('zh-TW', { hour12: false }) + '</span><b>' + logoOf(x.s.replace(/USDT$/, '') + '.P', '', '', 'CRYPTO') + x.s.replace(/USDT$/, '') + '</b><span style="color:' + (long ? '#26a69a' : '#ef5350') + '">' + (long ? '多單爆倉' : '空單爆倉') + '</span><span>@' + (+x.ap || +x.p) + '</span><b style="color:' + (long ? '#26a69a' : '#ef5350') + '">' + spMoney(x.usd) + '</b></div>'; }).join('');
-    el.innerHTML = '<div class="opts" style="margin-bottom:8px">' + list.map(function (c) { return '<button class="ebtn' + (coin === c ? ' on' : '') + '" data-c="' + c + '">' + (c || '全部') + '</button>'; }).join('') + '</div>' + rows +
-      '<ul class="note" style="margin:8px 0 10px;padding-left:18px"><li>最近 24 小時共收到 <b>' + d24.n.toLocaleString() + '</b> 筆強平，總金額 <b>' + spMoney(d24.T) + '</b></li>' + (big ? '<li>最大單筆爆倉：<b>' + big.s.replace(/USDT$/, '') + '</b> ' + spMoney(big.usd) + '（' + new Date(big.T).toLocaleString('zh-TW', { hour12: false }) + '）</li>' : '') + '</ul>' +
-      '<b>⚡ 即時爆倉</b><div class="lqlist">' + (live || '<div class="note" style="padding:10px">⏳ 等待爆倉資料…</div>') + '</div>' +
-      '<div style="margin-top:14px"><b>📊 比特幣每日爆倉</b></div><div id="lqDay" style="height:min(36vh,320px);position:relative;margin-top:6px"></div>' +
-      '<div class="note" style="margin-top:8px">資料來源：Binance 永續合約即時強平推播，只在這個網頁開著時收集並存在這台裝置（「涵蓋」是收到資料的時間比例）。Binance 每個幣每秒只推最新一筆，所以金額會比 CoinGlass（彙整多家交易所）少，適合看多空比例與趨勢。</div>';
+    if (!el.isConnected) { LQC.on = null; clearInterval(cgAll.tm); return; }
+    var r = LQS.r, ok = r && r.coins && !r.error, sc = el.scrollTop;
+    var cards, table = '', foot;
+    if (ok) {
+      var cc = lqCoin(r, coin);
+      cards = H.map(function (h) { return lqCard(h[1], lqRoll(cc, h[0])); }).join('');
+      table = '<div class="lqtbl"><table><thead><tr><th>幣種</th>' + H.map(function (h) { return '<th>' + h[1] + '<br><small>多單／空單</small></th>'; }).join('') + '</tr></thead><tbody>' +
+        Object.keys(r.coins).map(function (k) { return [k, lqRoll(r.coins[k], 24).T]; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { var k = x[0], c0 = r.coins[k];
+          return '<tr data-c="' + k + '" class="' + (coin === k ? 'on' : '') + '"><td><b>' + logoOf(k + '.P', k, k + '-PERP', 'CRYPTO') + k + '</b></td>' + H.map(function (h) { var s = lqRoll(c0, h[0]); return '<td><b>' + lqMoney(s.T) + '</b><br><span style="color:#26a69a">' + lqMoney(s.L) + '</span>／<span style="color:#ef5350">' + lqMoney(s.S) + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      var exs = {}; Object.keys(r.coins).forEach(function (k) { (r.coins[k].ex || []).forEach(function (e) { exs[e] = 1; }); });
+      foot = '資料來源：Coinalyze（彙整 ' + Object.keys(exs).map(function (e) { return e.charAt(0).toUpperCase() + e.slice(1); }).join('、') + ' 永續合約的強平，每 5 分鐘一筆），更新於 ' + new Date(r.at).toLocaleTimeString('zh-TW', { hour12: false }) + '。「全部」為上方 8 大幣種合計；CoinGlass 彙整更多交易所與幣種，金額會再大一些。下方「即時爆倉」是 Binance 即時推播。';
+    } else {
+      cards = H.map(function (h) { var s = lqSum(h[0], coin); return lqCard(h[1], s, s.cov); }).join('');
+      foot = (r && r.error === 'nokey' ? '⚠️ 目前是「這台裝置自己收集」的 Binance 強平，只有網頁開著的時間才有資料（看「涵蓋 %」），所以金額遠小於 CoinGlass。<br>👉 想看全網統計：到 <a href="https://coinalyze.net" target="_blank">coinalyze.net</a> 免費註冊 → 帳號的 API 頁面產生金鑰 → Apps Script「專案設定 → 指令碼屬性」新增 <b>COINALYZE_API_KEY</b>，就會改用多家交易所的完整資料。' : '⚠️ ' + ((r && r.error) || '全網資料載入中…') + '　目前先顯示這台裝置收集的 Binance 強平（只有網頁開著時才有資料）。');
+    }
+    var big = LQC.big;
+    var live = LQC.list.filter(function (x) { return !coin || String(x.s).replace(/USDT$|USDC$/, '') === coin; }).slice(0, 60).map(function (x) { var long = x.S === 'SELL', b0 = String(x.s).replace(/USDT$|USDC$/, ''); return '<div class="lqr"><span class="note">' + new Date(x.T).toLocaleTimeString('zh-TW', { hour12: false }) + '</span><b>' + logoOf(b0 + '.P', '', '', 'CRYPTO') + b0 + '</b><span style="color:' + (long ? '#26a69a' : '#ef5350') + '">' + (long ? '多單爆倉' : '空單爆倉') + '</span><span class="note">@' + (+x.ap || +x.p) + '</span><b style="text-align:right;color:' + (long ? '#26a69a' : '#ef5350') + '">' + lqMoney(x.usd) + '</b></div>'; }).join('');
+    el.innerHTML = '<div class="opts" style="margin-bottom:8px">' + list.map(function (c) { return '<button class="ebtn' + (coin === c ? ' on' : '') + '" data-c="' + c + '">' + (c ? logoOf(c + '.P', c, c + '-PERP', 'CRYPTO') + c : '全部') + '</button>'; }).join('') + '</div>' +
+      '<div class="lqgrid">' + cards + '</div>' +
+      (ok ? '<div class="lqsec"><b>📊 ' + (coin || '8 大幣種') + ' 每小時爆倉（24 小時）</b><span class="note">紅＝空單、綠＝多單</span></div><div id="lqHr" style="height:min(30vh,260px);position:relative"></div>' : '') +
+      (table ? '<div class="lqsec"><b>🪙 各幣種爆倉統計</b><span class="note">點一列只看該幣</span></div>' + table : '') +
+      '<div class="lqsec"><b>⚡ 即時爆倉</b><span class="note">Binance' + (big ? '・本機記錄最大單筆：' + big.s.replace(/USDT$/, '') + ' ' + lqMoney(big.usd) : '') + '</span></div><div class="lqlist">' + (live || '<div class="note" style="padding:10px">⏳ 等待爆倉資料…</div>') + '</div>' +
+      '<div class="lqsec"><b>📅 比特幣每日爆倉</b></div><div id="lqDay" style="height:min(34vh,300px);position:relative"></div>' +
+      '<div class="note" style="margin-top:8px;line-height:1.6">' + foot + '</div>';
+    el.scrollTop = sc;
     each('#cgBody .opts button[data-c]', function (b) { b.onclick = function () { cgAll.coin = coin = b.getAttribute('data-c'); draw(); }; });
+    each('#cgBody .lqtbl tr[data-c]', function (tr) { tr.onclick = function () { var k = tr.getAttribute('data-c'); cgAll.coin = coin = coin === k ? '' : k; draw(); }; });
+    if (ok) cgHourly($('lqHr'), lqCoin(r, coin));
     cgDaily();
   };
-  var t = 0, tm = null; LQC.on = function () { if (Date.now() - t > 1500) { t = Date.now(); draw(); } else if (!tm) tm = setTimeout(function () { tm = null; t = Date.now(); draw(); }, 1500); };
+  var t = 0, tm = null;
+  LQC.on = function () {   // 即時清單：只更新清單，不重畫整頁圖表
+    var box = el.querySelector('.lqlist'); if (!box || !el.isConnected) return;
+    if (Date.now() - t < 1000) { if (!tm) tm = setTimeout(function () { tm = null; LQC.on(); }, 1000); return; } t = Date.now();
+    var x = LQC.list[0]; if (!x) return; var b0 = String(x.s).replace(/USDT$|USDC$/, ''); if (coin && b0 !== coin) return; var long = x.S === 'SELL';
+    var d = document.createElement('div'); d.className = 'lqr'; d.innerHTML = '<span class="note">' + new Date(x.T).toLocaleTimeString('zh-TW', { hour12: false }) + '</span><b>' + logoOf(b0 + '.P', '', '', 'CRYPTO') + b0 + '</b><span style="color:' + (long ? '#26a69a' : '#ef5350') + '">' + (long ? '多單爆倉' : '空單爆倉') + '</span><span class="note">@' + (+x.ap || +x.p) + '</span><b style="text-align:right;color:' + (long ? '#26a69a' : '#ef5350') + '">' + lqMoney(x.usd) + '</b>';
+    var em = box.querySelector('.note[style]'); if (em && !box.querySelector('.lqr')) box.innerHTML = '';
+    box.insertBefore(d, box.firstChild); while (box.children.length > 60) box.removeChild(box.lastChild);
+  };
   lqStart(); draw();
+  lqStats(function () { draw(); });
+  clearInterval(cgAll.tm); cgAll.tm = setInterval(function () { if (!el.isConnected) return clearInterval(cgAll.tm); if (!(LQS.r && LQS.r.error === 'nokey')) { LQS.at = 0; lqStats(function () { draw(); }); } else draw(); }, 65000);
+}
+function cgHourly(el, c) {
+  if (!el) return;
+  try {
+    var hl = {}; c.t.forEach(function (t, i) { var h = Math.floor(t / 3600) * 3600; var a = hl[h] || (hl[h] = [0, 0]); a[0] += c.l[i]; a[1] += c.s[i]; });
+    var ks = Object.keys(hl).map(Number).sort(function (a, b) { return a - b; }), ch = spChart(el, { timeScale: { timeVisible: true, secondsVisible: false, borderColor: css('--ln') } }), LC = LightweightCharts;
+    var a = ch.addSeries(LC.HistogramSeries, { color: '#26a69a', priceFormat: { type: 'custom', formatter: function (v) { return lqMoney(v); } } }), b = ch.addSeries(LC.HistogramSeries, { color: '#ef5350', priceFormat: { type: 'custom', formatter: function (v) { return lqMoney(v); } } });
+    a.setData(ks.map(function (t) { return { time: t + 8 * 3600, value: hl[t][0] }; })); b.setData(ks.map(function (t) { return { time: t + 8 * 3600, value: -hl[t][1] }; }));
+    ch.timeScale().fitContent();
+  } catch (e) {}
 }
 function cgDaily() {
   var el = $('lqDay'); if (!el) return;
   if (cgDaily.r) return cgDailyDraw(el, cgDaily.r);
-  run('webChain', ['liq'], function (r) { cgDaily.r = r; var e2 = $('lqDay'); if (e2) cgDailyDraw(e2, r); }, true);
+  var old = function () { run('webChain', ['liq'], function (r) { cgDaily.r = r; var e2 = $('lqDay'); if (e2) cgDailyDraw(e2, r); }, true); };
+  if (cgDaily.busy) return; cgDaily.busy = 1;
+  run('webLiq', ['daily'], function (r) {   // 有 Coinalyze 金鑰就用多家交易所合計，否則用 bitcoin-data.com
+    cgDaily.busy = 0;
+    if (r && r.coins && r.coins.BTC && r.coins.BTC.t.length) { var c = r.coins.BTC; cgDaily.r = { cz: 1, t: c.t, l: c.l, s: c.s }; var e2 = $('lqDay'); if (e2) cgDailyDraw(e2, cgDaily.r); }
+    else old();
+  }, true);
 }
 function cgDailyDraw(el, r) {
+  if (r && r.cz) { try { var ch0 = spChart(el), LC0 = LightweightCharts, fm = { type: 'custom', formatter: function (v) { return lqMoney(v); } }, x1 = ch0.addSeries(LC0.HistogramSeries, { color: '#26a69a', priceFormat: fm }), x2 = ch0.addSeries(LC0.HistogramSeries, { color: '#ef5350', priceFormat: fm }); x1.setData(r.t.map(function (t, i) { return { time: spDay(t), value: r.l[i] }; })); x2.setData(r.t.map(function (t, i) { return { time: spDay(t), value: -r.s[i] }; })); ch0.timeScale().fitContent(); } catch (e) {} return; }
   if (!r || r.error) { el.innerHTML = '<div class="note" style="padding:10px">' + ((r && r.error) || '每日資料暫時抓不到') + '</div>'; return; }
   try {
     var l = r.liq, kL = Object.keys(l.cols).filter(function (k) { return /long/i.test(k); })[0], kS = Object.keys(l.cols).filter(function (k) { return /short/i.test(k); })[0], ch = spChart(el), LC = LightweightCharts;
@@ -2273,7 +2414,7 @@ function items() { return Array.prototype.map.call($('mlist').children, function
 function saveWatch() { saveItems(items()); }
 function saveItems(it) { run('webWatchSave', [TOKEN, it], function (w) { if (w.error) { toast('⚠️ ' + w.error); return; } setW(w); toast('✅ 已儲存（LINE「我的自選」也同步）'); }); }
 function setW(w) { W = w; MK.watch = { rows: w.list, at: Date.now() }; if (CAT === 'watch') renderList(MK.watch); renderStar(); [CB, CC, CD].forEach(starX); }
-function pick(k) { if (/^CRYPTOCAP:/.test(k)) { tvShow(actCx(), k, k.replace(/^CRYPTOCAP:/, '')); return; } if (SPLIT && ACT !== 'A' && EX[ACT]) loadX(EX[ACT], k); else { tvHide('A'); load(k); if (innerWidth < 820) scrollTo({ top: 0, behavior: 'smooth' }); } }
+function pick(k) { if (/^CRYPTOCAP:/.test(k)) { tvShow(actCx(), k, k.replace(/^CRYPTOCAP:/, '')); return; } if (SPLIT && ACT !== 'A' && EX[ACT]) loadX(EX[ACT], k); else { tvHide('A'); load(k); if (!isDesk()) mvSet('chart'); } }
 /* ---------- 清單即時更新：加密貨幣、永續合約用 Binance 全市場行情（約每秒），股票每 15 秒 ---------- */
 var LV = { s: null, f: null };
 function lvRow(base, perp, c, o) {
@@ -2437,7 +2578,7 @@ $('q').onkeydown = function (e) {
 };
 $('q').addEventListener('compositionend', function () { $('q').oninput(); });
 $('q').addEventListener('keyup', function (e) { if (!/Arrow|Enter|Escape/.test(e.key) && $('q').value.trim() !== (SGT && SGT.q)) { } });
-$('q').onblur = function () { setTimeout(function () { SG = []; sugRender(); }, 150); };
+$('q').onblur = function () { setTimeout(function () { SG = []; sugRender(); if (!$('q').value.trim()) $('tb').classList.remove('sopen'); }, 200); };
 
 /* ---------- ETF 成分股（指標介紹分頁） ---------- */
 var ETFD = {};
@@ -2458,7 +2599,7 @@ function tDesc() {
   each('#bp .etfr', function (r) { r.onclick = function () { var c = r.getAttribute('data-k'); if (c) pick(c); }; });
 }
 /* ---------- 事件綁定 ---------- */
-$('go').onclick = function () { var v = $('q').value.trim(); if (v) { pick(v); $('q').value = ''; $('q').blur(); SG = []; sugRender(); } };
+$('go').onclick = function () { if (!isDesk() && !$('tb').classList.contains('sopen')) { $('tb').classList.add('sopen'); $('q').focus(); return; } var v = $('q').value.trim(); if (!isDesk() && !v) { $('tb').classList.remove('sopen'); return; } if (v) { pick(v); $('q').value = ''; $('q').blur(); SG = []; sugRender(); } };
 $('ctype').onchange = function () { P.ctype = $('ctype').value; save_(true); redrawAll(); };
 $('indBtn').onclick = function () { renderInd(); openPop('indPop', $('indBtn')); };
 $('setBtn').onclick = function () { renderSet(); openPop('setPop'); };
@@ -2481,6 +2622,7 @@ applyTheme(); $('ctype').value = P.ctype; if (P.bmin && innerWidth >= 820 && !VI
 if (VIEW0 && BT.some(function (b) { return b[0] === VIEW0; })) BTAB = VIEW0; else if (P.btab && BT.some(function (b) { return b[0] === P.btab; })) BTAB = P.btab;
 if (P.draws && !Object.keys(DRAWS).length) DRAWS = P.draws;   // 從卡片的「大趨勢／新聞／AI 解讀」按鈕開啟 → 直接到該分頁
 (function () { var g0 = VIEW0 ? RAILG.filter(function (g) { return g[3].indexOf(VIEW0) >= 0; })[0] : null; RP = g0 ? g0[0] : (P.rp && RAILG.some(function (g) { return g[0] === P.rp; }) ? P.rp : 'list'); placeBottom.w = isDesk(); placeBottom(); })();
+renderMnav();
 renderTabs(); renderRail();
 var SYM0 = SYM, PREVIEW = SYM0 || null, PREV = SYM0 ? { last: P.last, cat: P.cat, grid: P.gridOn } : null;
 function hideBack() { var b = $('backChip'); if (b) b.remove(); }
